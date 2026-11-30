@@ -13,7 +13,8 @@ app.listen(PORTA, () => {
 app.get("/servico", async (req, res) => {
     try {
 
-        const [linhas] = await conexao.query('select * from usuario');
+        
+        const [linhas] = await conexao.query('select * from servico');
 
         res.json(linhas);
     } catch (erro) {
@@ -27,7 +28,7 @@ app.get("/servico", async (req, res) => {
 app.post("/servico", async(req,res) =>{
     const {nome, descricao} = req.body
     try{
-        const sql = `Insert into servico (nome, descricacao) values (?,?)`
+        const sql = `Insert into servico (nome, descricao) values (?,?)`
 
         const [resultado] = await conexao.query(sql, [nome,descricao])
 
