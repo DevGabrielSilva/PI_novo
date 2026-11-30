@@ -75,3 +75,25 @@ app.put("/servico:id", async (req, res) => {
     }
 })
 
+app.delete('/servico/:id', async (req, res) => {
+    const { id } = req.params
+
+    try{
+        const sql = 'delete from servico where id_servico = ?'
+        const [exclusao] = await conexao.query(sql, [id])
+
+        res.json({
+            mensagem:'Serviço excluído com sucesso'
+        })
+
+        if(exclusao.affectedRows === 0){
+            return res.status(404).json({
+                mensagem:'Serviço inexistente'
+            })
+        }
+    }catch (erro){
+        res.status(505).json({
+            mensagem: 'Não foi possível excluir o serviço'
+        })
+    }
+})
