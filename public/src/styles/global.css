@@ -1,0 +1,33 @@
+
+:root{
+    /* netral colors */
+    --neutral-preto: #0B0B0B;
+    --neutral-cinza: #66666A;
+    --neutral-cinza-frio: #E2E2E6;
+    --netral-branco-acinzentado: #F2F2F4;
+    --branco:#FFFFFF;
+
+    /* Primary & Secondary */
+    --primary-laranja: #FF5A00;
+    --secundary-vermelho: #A83900;
+    --primary-amarelo:#FFBD0A;
+    --secundary-marrom: #7A5900;
+
+    /* Action */
+    --Success:#15803D;
+    --Warning:#B45309;
+    --Error:#BA1A1A;
+    --Err-Soft: #FFDAD6;
+}
+
+
+/* fonts */
+:root{
+    --h1: bold 32px sans-serif;
+    --h2: bold 24px sans-serif;
+    --h3: bold 18px sans-serif;
+
+    /* paragrafo */
+    --Body-Large: 16px; 
+    --Body-Medium:14px;
+}

@@ -1,0 +1,15 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Manrope", sans-serif;
+    background-color: var(--branco) ;
+}
+
+footer{
+    background-color: var(--neutral-preto);
+}
+
+.btn-classico{
+    background-color: var(--primary-laranja);
+}
