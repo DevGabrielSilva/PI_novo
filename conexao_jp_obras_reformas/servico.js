@@ -29,10 +29,10 @@ app.post("/servico", async(req,res) =>{
     try{
         const sql = `Insert into servico (nome, descricacao) values (?,?)`
 
-        const [resultado = await conexao.query(sql[nome,descricao])]
+        const [resultado] = await conexao.query(sql, [nome,descricao])
 
         res.status(201).json({
-            mensagem:'Servico cadastrado com sucesso',
+            mensagem:'Serviço cadastrado com sucesso',
             servico: {
             id: resultado.insertId,
             nome,
@@ -55,6 +55,22 @@ app.put("/servico", async(req,res)=>{
 
     try{
 
-        const sql = 
+        const sql = 'update servico nome = ?, descricao = ?'
+        const [atualizacao] = await conexao.query(sql, [nome,descricao, id])
+
+        if(atualizacao.affectedRows === 0) {
+            return res.status(404).json({
+                mensagem: 'Serviço inexistente'
+            })
+        }
+
+        res.json({
+            mensagem:'Serviço atualizado'
+        })
+    }catch (erro) {
+        res.status(500).json({
+            mensagem:'Erro ao atualizar'
+        })
     }
 })
+
