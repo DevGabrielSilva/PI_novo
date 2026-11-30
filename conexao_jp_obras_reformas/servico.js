@@ -50,13 +50,13 @@ app.post("/servico", async (req, res) => {
     }
 })
 
-app.put("/servico:id", async (req, res) => {
+app.put("/servico/:id", async (req, res) => {
     const { id } = req.params
     const { nome, descricao } = req.body
 
     try {
 
-        const sql = 'update servico set nome = ?, descricao = ?'
+        const sql = 'UPDATE servico SET nome = ?, descricao = ? WHERE id_servico = ?'
         const [atualizacao] = await conexao.query(sql, [nome, descricao, id])
 
         if (atualizacao.affectedRows === 0) {
