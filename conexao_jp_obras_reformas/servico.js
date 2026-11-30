@@ -13,7 +13,8 @@ app.listen(PORTA, () => {
 app.get("/servico", async (req, res) => {
     try {
 
-        const [linhas] = await conexao.query('select * from usuario');
+
+        const [linhas] = await conexao.query('select * from servico');
 
         res.json(linhas);
     } catch (erro) {
@@ -24,22 +25,22 @@ app.get("/servico", async (req, res) => {
     }
 })
 
-app.post("/servico", async(req,res) =>{
-    const {nome, descricao} = req.body
-    try{
-        const sql = `Insert into servico (nome, descricacao) values (?,?)`
+app.post("/servico", async (req, res) => {
+    const { nome, descricao } = req.body
+    try {
+        const sql = `Insert into servico (nome, descricao) values (?,?)`
 
-        const [resultado = await conexao.query(sql[nome,descricao])]
+        const [resultado] = await conexao.query(sql, [nome, descricao])
 
         res.status(201).json({
-            mensagem:'Servico cadastrado com sucesso',
+            mensagem: 'Serviço cadastrado com sucesso',
             servico: {
-            id: resultado.insertId,
-            nome,
-            descricao
+                id: resultado.insertId,
+                nome,
+                descricao
             }
         })
-    }catch (erro){
+    } catch (erro) {
         console.log(erro)
 
         res.status(500).json({
@@ -47,14 +48,52 @@ app.post("/servico", async(req,res) =>{
             erro: erro.mensagem
         })
     }
-}) 
+})
 
-app.put("/servico", async(req,res)=>{
-    const {id} = req.params
-    const {nome,descricao} = req.body
+app.put("/servico:id", async (req, res) => {
+    const { id } = req.params
+    const { nome, descricao } = req.body
+
+    try {
+
+        const sql = 'update servico set nome = ?, descricao = ?'
+        const [atualizacao] = await conexao.query(sql, [nome, descricao, id])
+
+        if (atualizacao.affectedRows === 0) {
+            return res.status(404).json({
+                mensagem: 'Serviço inexistente'
+            })
+        }
+
+        res.json({
+            mensagem: 'Serviço atualizado'
+        })
+    } catch (erro) {
+        res.status(500).json({
+            mensagem: 'Erro ao atualizar'
+        })
+    }
+})
+
+app.delete('/servico/:id', async (req, res) => {
+    const { id } = req.params
 
     try{
+        const sql = 'delete from servico where id_servico = ?'
+        const [exclusao] = await conexao.query(sql, [id])
 
-        const sql = 
+        res.json({
+            mensagem:'Serviço excluído com sucesso'
+        })
+
+        if(exclusao.affectedRows === 0){
+            return res.status(404).json({
+                mensagem:'Serviço inexistente'
+            })
+        }
+    }catch (erro){
+        res.status(505).json({
+            mensagem: 'Não foi possível excluir o serviço'
+        })
     }
 })
