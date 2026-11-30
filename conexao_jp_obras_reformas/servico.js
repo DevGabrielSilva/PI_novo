@@ -13,7 +13,7 @@ app.listen(PORTA, () => {
 app.get("/servico", async (req, res) => {
     try {
 
-        
+
         const [linhas] = await conexao.query('select * from servico');
 
         res.json(linhas);
@@ -26,21 +26,21 @@ app.get("/servico", async (req, res) => {
 })
 
 app.post("/servico", async (req, res) => {
-    const {nome, descricao} = req.body
-    try{
+    const { nome, descricao } = req.body
+    try {
         const sql = `Insert into servico (nome, descricao) values (?,?)`
 
-        const [resultado] = await conexao.query(sql, [nome,descricao])
+        const [resultado] = await conexao.query(sql, [nome, descricao])
 
         res.status(201).json({
-            mensagem:'Serviço cadastrado com sucesso',
+            mensagem: 'Serviço cadastrado com sucesso',
             servico: {
-            id: resultado.insertId,
-            nome,
-            descricao
+                id: resultado.insertId,
+                nome,
+                descricao
             }
         })
-    }catch (erro){
+    } catch (erro) {
         console.log(erro)
 
         res.status(500).json({
@@ -48,29 +48,29 @@ app.post("/servico", async (req, res) => {
             erro: erro.mensagem
         })
     }
-}) 
+})
 
-app.put("/servico:id", async (req, res)=>{
-    const {id} = req.params
-    const {nome,descricao} = req.body
+app.put("/servico:id", async (req, res) => {
+    const { id } = req.params
+    const { nome, descricao } = req.body
 
-    try{
+    try {
 
         const sql = 'update servico set nome = ?, descricao = ?'
-        const [atualizacao] = await conexao.query(sql, [nome,descricao, id])
+        const [atualizacao] = await conexao.query(sql, [nome, descricao, id])
 
-        if(atualizacao.affectedRows === 0) {
+        if (atualizacao.affectedRows === 0) {
             return res.status(404).json({
                 mensagem: 'Serviço inexistente'
             })
         }
 
         res.json({
-            mensagem:'Serviço atualizado'
+            mensagem: 'Serviço atualizado'
         })
-    }catch (erro) {
+    } catch (erro) {
         res.status(500).json({
-            mensagem:'Erro ao atualizar'
+            mensagem: 'Erro ao atualizar'
         })
     }
 })
