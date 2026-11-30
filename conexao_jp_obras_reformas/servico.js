@@ -25,7 +25,7 @@ app.get("/servico", async (req, res) => {
     }
 })
 
-app.post("/servico", async(req,res) =>{
+app.post("/servico", async (req, res) => {
     const {nome, descricao} = req.body
     try{
         const sql = `Insert into servico (nome, descricao) values (?,?)`
@@ -50,13 +50,13 @@ app.post("/servico", async(req,res) =>{
     }
 }) 
 
-app.put("/servico", async(req,res)=>{
+app.put("/servico:id", async (req, res)=>{
     const {id} = req.params
     const {nome,descricao} = req.body
 
     try{
 
-        const sql = 'update servico nome = ?, descricao = ?'
+        const sql = 'update servico set nome = ?, descricao = ?'
         const [atualizacao] = await conexao.query(sql, [nome,descricao, id])
 
         if(atualizacao.affectedRows === 0) {
