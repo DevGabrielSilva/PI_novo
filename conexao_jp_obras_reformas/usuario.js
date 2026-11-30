@@ -27,10 +27,10 @@ app.get("/usuario", async (req, res) => {
 app.post("/usuario", async (req, res) => {
 
     const { nome, email, senha, telefone, data_cadastro } = req.body
+
     try {
 
         const SQL = 'insert into usuario (nome, email, senha, telefone) values (?,?,?,?)'
-
         const [resultado] = await conexao.query(SQL, [nome, email, senha, telefone])
 
         res.status(201).json({
