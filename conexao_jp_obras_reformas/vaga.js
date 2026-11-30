@@ -48,3 +48,15 @@ app.post("/vaga", async (req, res) => {
         })
     }
 })
+
+app.put('/vaga/:id', async (req, res) => {
+    const { id } = req.params
+    const {id_servico, titulo, descricao, cidade, data_publicacao} = req.body
+
+    try {
+        const sql = 'update vaga set id_servico = ?, titulo = ?, descricao = ?, cidade = ?, data_publicacao = ? where id_vaga = ?'
+        const [atualizado] = await conexao.query(sql,)
+    } catch (erro) {
+        
+    }
+})

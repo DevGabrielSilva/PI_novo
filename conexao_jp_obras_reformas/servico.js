@@ -50,7 +50,7 @@ app.post("/servico", async (req, res) => {
     }
 })
 
-app.put("/servico:id", async (req, res) => {
+app.put("/servico/:id", async (req, res) => {
     const { id } = req.params
     const { nome, descricao } = req.body
 
