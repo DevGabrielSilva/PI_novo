@@ -55,8 +55,17 @@ app.put('/vaga/:id', async (req, res) => {
 
     try {
         const sql = 'update vaga set id_servico = ?, titulo = ?, descricao = ?, cidade = ?, data_publicacao = ? where id_vaga = ?'
-        const [atualizado] = await conexao.query(sql,)
+        const [atualizado] = await conexao.query(sql, [id_servico, titulo, descricao, cidade, data_publicacao, id])
+
+        if(atualizado.affectedRows === 0){
+            return res.status(404).json({
+                mensagem: 'Vaga inexistente'
+            })
+        }
     } catch (erro) {
+        res.status(500).json({
+            mensagem: 'Erro ao atualizar a vaga'
+        })
         
     }
 })
