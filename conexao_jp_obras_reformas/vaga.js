@@ -51,21 +51,47 @@ app.post("/vaga", async (req, res) => {
 
 app.put('/vaga/:id', async (req, res) => {
     const { id } = req.params
-    const {id_servico, titulo, descricao, cidade, data_publicacao} = req.body
+    const { id_servico, titulo, descricao, cidade, data_publicacao } = req.body
 
     try {
         const sql = 'update vaga set id_servico = ?, titulo = ?, descricao = ?, cidade = ?, data_publicacao = ? where id_vaga = ?'
         const [atualizado] = await conexao.query(sql, [id_servico, titulo, descricao, cidade, data_publicacao, id])
 
-        if(atualizado.affectedRows === 0){
+        if (atualizado.affectedRows === 0) {
+            return res.status(404).json({
+                mensagem: 'Vaga inexistente'
+            })
+        }
+        res.json({
+            mensagem: 'Vaga atualizada'
+        })
+
+    } catch (erro) {
+        res.status(500).json({
+            mensagem: 'Erro ao atualizar a vaga'
+        })
+
+    }
+})
+
+app.delete('/vaga/:id', async (req, res) => {
+    const { id } = req.params
+    try {
+        const sql = 'delete from vaga where id_vaga = ?'
+        const [exclusao] = await conexao.query(sql, [id])
+
+        res.json({
+            mensagem: 'Vaga excluida com sucesso'
+        })
+
+        if (exclusao.affectedRows === 0) {
             return res.status(404).json({
                 mensagem: 'Vaga inexistente'
             })
         }
     } catch (erro) {
         res.status(500).json({
-            mensagem: 'Erro ao atualizar a vaga'
+            mensagem: 'Não foi possível excluir a vaga'
         })
-        
     }
 })
