@@ -2,6 +2,7 @@
 @import url(reset.css);
 
 
+/* HEADER */
 .header{
     height: 70px;
     padding: 0 40px;
@@ -24,7 +25,7 @@
     padding: 8px;
 }
 
-a{
+.menu a{
     color: #000;
 }
 
@@ -53,4 +54,67 @@ justify-content: center;
 align-items: center;  
 gap: 8px;             
 text-decoration: none;
+}
+
+/* FOOTER */
+.footer{
+    background-color: #000;
+    color: #fff;
+    padding: 50px 40px 30px;
+    width: 100%;
+}
+
+.footer h3{
+    color: #fff;
+}
+
+.footer-conteudo{
+    display: flex;
+    justify-content: space-between;
+    gap: 80px;
+    margin-bottom: 40px;
+}
+
+.footer-logo{
+    max-width: 360px;
+}
+
+.footer-logo img{
+    width: 90px;
+    margin-bottom: 20px;
+}
+
+.footer-logo p,
+.footer-nav a,
+.footer-contato p,
+.footer-bottom{
+    color: #d3d3d3;
+}
+
+.footer-nav{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-nav a{
+    text-decoration: none;
+}
+
+.footer-nav a:hover{
+    color: var(--primary-laranja);
+}
+
+.footer-contato{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-bottom{
+    border-top: 1px solid #333;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
