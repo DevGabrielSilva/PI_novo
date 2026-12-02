@@ -16,10 +16,23 @@
 .menu{
     display: flex;
     gap: 30px;
+    color: #000;
+    padding: 8px;
 }
 
 .menu a {
     text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu a.ativo-inicio{
+    color: var(--primary-laranja);
+    border-bottom: 3px solid var(--primary-laranja);
+}
+
+.menu a:hover{
+    color: var(--primary-laranja);
 }
 
 .btn-orcamento{
