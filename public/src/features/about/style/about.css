@@ -55,3 +55,61 @@ text-decoration: none;
 color: var(--neutral-preto);
 }
 
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 64px 0;
+}
+
+.container-main{
+    display: flex;
+    gap: 32px;
+}
+
+.text{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.btn-text{
+    background-color: var(--primary-amarelo);
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: var(--btn);
+    color: var(--neutral-preto);
+}
+
+.btn-text,img{
+    display: flex;
+    gap: 4px;
+}
+
+h1{
+    font-size: 32px;
+    max-width: 500px;
+    color: var(--neutral-preto);
+}
+
+.trajetoria{
+    font-size: var(--Body-Medium);
+    max-width: 550px;
+    color: var(--neutral-cinza);
+}
+
+.container-btn{
+    display: flex;
+    gap: 16px;
+}
+
+.orcamento{
+    background-color: var(--primary-laranja);
+    border-radius: 8px;
+    padding: 10px 24px;
+    text-decoration: none;
+    color: var(--neutral-preto);
+}
+
+.
