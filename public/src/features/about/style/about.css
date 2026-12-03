@@ -1,0 +1,57 @@
+@import url(../../../styles/global.css);
+@import url(../../../styles/reset.css);
+
+.header{
+    height: 70px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--neutral-cinza-frio);
+}
+
+
+.logo img{
+    height: 45px;
+}
+
+
+.menu{
+    display: flex;
+    gap: 30px;
+    color: var(--neutral-preto);
+    padding: 8px;
+}
+
+.menu a{
+    color: var(--neutral-preto);
+}
+
+.menu a {
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu a.ativo-inicio{
+    color: var(--primary-laranja);
+    border-bottom: 3px solid var(--primary-laranja);
+}
+
+.menu a:hover{
+    color: var(--primary-laranja);
+}
+
+.btn-orcamento{
+background-color: var(--primary-laranja);
+border-radius: 8px;
+width: 179px;
+height: 38px;
+display: flex;
+justify-content: center; 
+align-items: center;  
+gap: 8px;             
+text-decoration: none;
+color: var(--neutral-preto);
+}
+
