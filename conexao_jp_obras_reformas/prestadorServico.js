@@ -1,3 +1,5 @@
+<<<<<<< HEAD
+<<<<<<< HEAD
 import express from 'express';
 import conexao from './conexao.js'
 
@@ -23,28 +25,82 @@ app.get("/prestadorServico", async (req, res) => {
 
 app.post("/prestadorServico", async (req, res) => {
 
-    const {id_prestador, id_servico} = req.body
+    const { id_servico } = req.body
 
     try {
-        const sql = 'insert into prestador (id_prestador, id_servico) values (?,?)'
-        const [resultado] = await conexao.query(sql, [id_prestador, id_servico])
+        const sql = 'insert into prestador (id_servico) values (?)'
+        const [resultado] = await conexao.query(sql, [id_servico])
 
         res.status(200).json({
             mensagem: 'Usuário cadastrado com sucesso',
             prestador: {
                 id: resultado.insertId,
-                id_prestador,
-                id_servico
+                nome_profissional,
+                descricao_profissional,
+                cidade
             }
         })
     } catch (erro) {
         console.log(erro);
         res.status(500).json({
-            mensagem: 'Erro no vinculo entre o prestador e o serviço',
+            mensagem: 'Erro ao inserir o serviço',
             erro: erro.message
         })
     }
 })
+=======
+=======
+>>>>>>> e66cf4d0880fa2eb6ebad65fdc27943e04bae3e0
+import express from 'express';
+import conexao from './conexao.js'
+
+const app = express();
+const PORTA = 3000;
+
+app.use(express.json())
+
+app.listen(PORTA, () => {
+    
+    console.log(`Servidor rodando em http://localhost:${PORTA}`)
+})
+
+app.get("/prestadorServico", async (req, res) => {
+    try {
+        const [linhas] = await conexao.query('select * from prestador_servico')
+        res.json(linhas);
+    } catch (error) {
+        res.status(500).json({
+            mensagem: "Erro ao buscar informações do banco de dados"
+        })
+    }
+})
+
+app.post("/prestadorServico", async (req, res) => {
+
+    const { id_servico } = req.body
+
+    try {
+        const sql = 'insert into prestador (id_servico) values (?)'
+        const [resultado] = await conexao.query(sql, [id_servico])
+
+        res.status(200).json({
+            mensagem: 'Usuário cadastrado com sucesso',
+            prestador: {
+                id: resultado.insertId,
+                nome_profissional,
+                descricao_profissional,
+                cidade
+            }
+        })
+    } catch (erro) {
+        console.log(erro);
+        res.status(500).json({
+            mensagem: 'Erro ao inserir o serviço',
+            erro: erro.message
+        })
+    }
+})
+<<<<<<< HEAD
 
 app.put('/prestadorServico/:id', async (req, res) => {
     const { id } = req.params
@@ -97,3 +153,6 @@ app.delete('/prestadorservico/:id', async (req, res) => {
 
 
 
+>>>>>>> 94f1a27144872d9fd19eeb70eeee84205173192f
+=======
+>>>>>>> e66cf4d0880fa2eb6ebad65fdc27943e04bae3e0
