@@ -7,7 +7,7 @@ CREATE TABLE usuario (
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
-    telefone VARCHAR(20) UNIQUE,
+    telefone VARCHAR(20),
     data_cadastro DATE NOT NULL DEFAULT (CURRENT_DATE)
 );
  
@@ -27,9 +27,9 @@ CREATE TABLE servico (
 );
  
 CREATE TABLE prestador_servico (
-    id_prestadorServico INT AUTO_INCREMENT PRIMARY KEY,
     id_prestador INT NOT NULL,
     id_servico INT NOT NULL,
+    PRIMARY KEY (id_prestador, id_servico),
     FOREIGN KEY (id_prestador) REFERENCES prestador(id_prestador),
     FOREIGN KEY (id_servico) REFERENCES servico(id_servico)
 );
