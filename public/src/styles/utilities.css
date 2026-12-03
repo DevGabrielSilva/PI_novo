@@ -5,7 +5,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 3px solid #2196f3;
+    border-bottom: 3px solid var(--neutral-cinza-frio);
 }
 
 
@@ -17,12 +17,12 @@
 .menu{
     display: flex;
     gap: 30px;
-    color: #000;
+    color: var(--neutral-preto);
     padding: 8px;
 }
 
 .menu a{
-    color: #000;
+    color: var(--neutral-preto);
 }
 
 .menu a {
@@ -50,6 +50,7 @@ justify-content: center;
 align-items: center;  
 gap: 8px;             
 text-decoration: none;
+color: var(--neutral-preto);
 }
 
 /* FOOTER */
