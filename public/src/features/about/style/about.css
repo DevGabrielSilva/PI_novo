@@ -112,4 +112,22 @@ h1{
     color: var(--neutral-preto);
 }
 
-.
+.portfolio{
+    border: 1px solid;
+    border-radius: 8px;
+    padding: 10px 24px;
+    color: var(--neutral-preto);
+    text-decoration: none;
+}
+
+
+.container-image{
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 16px 16px 16px 16px;
+}
+
+.text-image{
+    padding: 16px 16px;
+}
+
+
