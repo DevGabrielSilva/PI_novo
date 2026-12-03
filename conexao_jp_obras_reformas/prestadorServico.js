@@ -1,3 +1,6 @@
+import express from 'express';
+import conexao from './conexao.js';
+
 const app = express();
 const PORTA = 3000;
 
@@ -30,7 +33,7 @@ app.post("/prestadorServico", async (req, res) => {
             mensagem: 'Usuário cadastrado com sucesso',
             prestador: {
                 id: resultado.insertId,
-                nome_profissional,
+                nome_profissional,git 
                 descricao_profissional,
                 cidade
             }
