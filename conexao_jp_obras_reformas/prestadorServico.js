@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-import express from 'express';
-import conexao from './conexao.js'
-
 const app = express();
 const PORTA = 3000;
 
@@ -48,21 +43,6 @@ app.post("/prestadorServico", async (req, res) => {
         })
     }
 })
-=======
-=======
->>>>>>> e66cf4d0880fa2eb6ebad65fdc27943e04bae3e0
-import express from 'express';
-import conexao from './conexao.js'
-
-const app = express();
-const PORTA = 3000;
-
-app.use(express.json())
-
-app.listen(PORTA, () => {
-    
-    console.log(`Servidor rodando em http://localhost:${PORTA}`)
-})
 
 app.get("/prestadorServico", async (req, res) => {
     try {
@@ -100,7 +80,6 @@ app.post("/prestadorServico", async (req, res) => {
         })
     }
 })
-<<<<<<< HEAD
 
 app.put('/prestadorServico/:id', async (req, res) => {
     const { id } = req.params
@@ -149,10 +128,3 @@ app.delete('/prestadorservico/:id', async (req, res) => {
         })
     }
 })
-
-
-
-
->>>>>>> 94f1a27144872d9fd19eeb70eeee84205173192f
-=======
->>>>>>> e66cf4d0880fa2eb6ebad65fdc27943e04bae3e0
