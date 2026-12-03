@@ -1,0 +1,34 @@
+@import url(../../../styles/global.css);
+@import url(../../../styles/reset.css);
+@import url(../../../styles/utilities.css);
+
+
+
+.titulo-vagas{
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.principal{
+    background-color: var(--netral-branco-acinzentado);
+    padding: 50px 0;
+}
+
+
+.filtro-vagas{
+    background-color: var(--branco);
+    padding: 20px;
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 8px;
+}
+.divFiltro{
+    display: flex;
+    justify-content: center;
+    align-items: space-between;
+    gap: 30px;
+    margin-bottom: 40px;
+}
