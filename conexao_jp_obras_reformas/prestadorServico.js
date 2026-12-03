@@ -1,5 +1,5 @@
-import express from "express"
-import conexao from "./conexao.js"
+import express from 'express';
+import conexao from './conexao.js';
 
 const app = express();
 const PORTA = 3000;
