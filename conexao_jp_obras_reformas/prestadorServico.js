@@ -23,26 +23,34 @@ app.get("/prestadorServico", async (req, res) => {
 
 app.post("/prestadorServico", async (req, res) => {
 
-    const { id_servico } = req.body
+    const {id_prestador, id_servico} = req.body
 
     try {
-        const sql = 'insert into prestador (id_servico) values (?)'
-        const [resultado] = await conexao.query(sql, [id_servico])
+        const sql = 'insert into prestador (id_prestador, id_servico) values (?,?)'
+        const [resultado] = await conexao.query(sql, [id_prestador, id_servico])
 
         res.status(200).json({
             mensagem: 'Usuário cadastrado com sucesso',
             prestador: {
                 id: resultado.insertId,
-                nome_profissional,
-                descricao_profissional,
-                cidade
+                id_prestador,
+                id_servico
             }
         })
     } catch (erro) {
         console.log(erro);
         res.status(500).json({
-            mensagem: 'Erro ao inserir o serviço',
+            mensagem: 'Erro no vinculo entre o prestador e o serviço',
             erro: erro.message
         })
     }
 })
+
+
+
+
+
+
+
+
+
