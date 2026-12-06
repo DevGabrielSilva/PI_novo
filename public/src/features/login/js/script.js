@@ -10,19 +10,23 @@ if (formCadastro) {
         const email = document.getElementById("email").value;
         const senha = document.getElementById("senha").value;
 
+        try {
+            const resposta = await fetch("/api/cadastrar", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ nome: nome, email: email, senha: senha })
+            });
 
-        const resposta = await fetch("/api/cadastrar", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ nome: nome, email: email, senha: senha })
-        });
-
-        const dados = await resposta.json();
-        textoMensagem.textContent = dados.mensagem;
-        if (resposta.ok) {
-            textoMensagem.style.color = "green";
-            formCadastro.reset();
-        } else {
+            const dados = await resposta.json();
+            textoMensagem.textContent = dados.mensagem;
+            if (resposta.ok) {
+                textoMensagem.style.color = "green";
+                formCadastro.reset();
+            } else {
+                textoMensagem.style.color = "red";
+            }
+        } catch (erro) {
+            textoMensagem.textContent = "Não foi possível conectar ao servidor";
             textoMensagem.style.color = "red";
         }
     })
@@ -35,18 +39,24 @@ if (formLogin) {
         const email = document.getElementById("email").value;
         const senha = document.getElementById("senha").value;
 
-        const resposta = await fetch("/api/login", {
-            method: "POST",
-            headers: { "Content-type": "application/json" },
-            body: JSON.stringify({ email: email, senha: senha })
-        });
+        try {
+            const resposta = await fetch("/api/login", {
+                method: "POST",
+                headers: { "Content-type": "application/json" },
+                body: JSON.stringify({ email: email, senha: senha })
+            });
 
-        const dados = await resposta.json();
-        textoMensagem.textContent = dados.mensagem;
+            const dados = await resposta.json();
+            textoMensagem.textContent = dados.mensagem;
 
-        if (resposta.ok) {
-            textoMensagem.style.color = "green";
-        } else {
+            if (resposta.ok) {
+                textoMensagem.style.color = "green";
+                sessionStorage.setItem("usuario", JSON.stringify(dados.usuario));
+            } else {
+                textoMensagem.style.color = "red";
+            }
+        } catch (erro) {
+            textoMensagem.textContent = "Não foi possível conectar ao servidor";
             textoMensagem.style.color = "red";
         }
     })
