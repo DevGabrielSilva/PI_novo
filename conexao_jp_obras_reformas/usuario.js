@@ -1,14 +1,85 @@
 import express from 'express';
 import conexao from './conexao.js'
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const app = express();
 const PORTA = 3000;
+const diretorioAtual = path.dirname(fileURLToPath(import.meta.url));
+const diretorioPublic = path.resolve(diretorioAtual, '..', 'public');
 
 app.use(express.json())
+app.use(express.static(diretorioPublic))
 
 app.listen(PORTA, () => {
     console.log(`Servidor rodando em http://localhost:${PORTA}`)
 })
+
+app.post("/api/cadastrar", async (req, res) => {
+    const { nome, email, senha } = req.body;
+
+    if (!nome || !email || !senha) {
+        return res.status(400).json({
+            mensagem: "Nome, e-mail e senha são obrigatórios"
+        });
+    }
+
+    try {
+        const sql = 'insert into usuario (nome, email, senha) values (?, ?, ?)';
+        const [resultado] = await conexao.query(sql, [nome, email, senha]);
+
+        return res.status(201).json({
+            mensagem: "Usuário cadastrado com sucesso",
+            usuario: {
+                id: resultado.insertId,
+                nome,
+                email
+            }
+        });
+    } catch (erro) {
+        if (erro.code === "ER_DUP_ENTRY") {
+            return res.status(409).json({
+                mensagem: "Este e-mail já está cadastrado"
+            });
+        }
+
+        console.error(erro);
+        return res.status(500).json({
+            mensagem: "Erro ao cadastrar o usuário"
+        });
+    }
+});
+
+app.post("/api/login", async (req, res) => {
+    const { email, senha } = req.body;
+
+    if (!email || !senha) {
+        return res.status(400).json({
+            mensagem: "E-mail e senha são obrigatórios"
+        });
+    }
+
+    try {
+        const sql = 'select id_usuario, nome, email from usuario where email = ? and senha = ?';
+        const [linhas] = await conexao.query(sql, [email, senha]);
+
+        if (linhas.length === 0) {
+            return res.status(401).json({
+                mensagem: "E-mail ou senha inválidos"
+            });
+        }
+
+        return res.json({
+            mensagem: "Login realizado com sucesso",
+            usuario: linhas[0]
+        });
+    } catch (erro) {
+        console.error(erro);
+        return res.status(500).json({
+            mensagem: "Erro ao realizar login"
+        });
+    }
+});
 
 app.get("/usuario", async (req, res) => {
     try {
