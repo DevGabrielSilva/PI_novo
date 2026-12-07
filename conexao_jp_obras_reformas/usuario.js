@@ -133,7 +133,7 @@ app.put('/usuario/:id', async (req, res) => {
 
         if (atualizacao.affectedRows === 0) {
             return res.status(404).json({
-            mensagem: 'Usuário inexistente'
+                mensagem: 'Usuário inexistente'
             })
         }
 
@@ -153,15 +153,15 @@ app.delete('/usuario/:id', async (req, res) => {
         const sql = 'delete from usuario where id_usuario = ?'
         const [exclusao] = await conexao.query(sql, [id])
 
-        res.json({
-            mensagem: "Usuário excluido com sucesso"
-        })
-
         if (exclusao.affectedRows === 0) {
             return res.status(404).json({
                 mensagem: 'Usuário inexistente'
-            })
+            });
         }
+
+        return res.json({
+            mensagem: "Usuário excluido com sucesso"
+        });
     } catch (erro) {
         res.status(500).json({
             mensagem: 'Não foi possível excluir o usuário'
