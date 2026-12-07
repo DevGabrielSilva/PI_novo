@@ -3,11 +3,12 @@
 @import url(../../../styles/reset.css);
 
 
-.corpo{
+.main{
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 100px;
+    height: 500px;
 }
 
 .containerInfo{
