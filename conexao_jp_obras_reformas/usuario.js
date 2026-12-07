@@ -25,15 +25,16 @@ app.post("/api/cadastrar", async (req, res) => {
     }
 
     try {
-        const sql = 'insert into usuario (nome, email, senha) values (?, ?, ?)';
-        const [resultado] = await conexao.query(sql, [nome, email, senha]);
+        const sql = 'insert into usuario (nome, email, senha, telefone) values (?, ?, ?, ?)';
+        const [resultado] = await conexao.query(sql, [nome, email, senha, telefone]);
 
         return res.status(201).json({
             mensagem: "Usuário cadastrado com sucesso",
             usuario: {
                 id: resultado.insertId,
                 nome,
-                email
+                email,
+                telefone
             }
         });
     } catch (erro) {
@@ -51,7 +52,7 @@ app.post("/api/cadastrar", async (req, res) => {
 });
 
 app.post("/api/login", async (req, res) => {
-    const { email, senha } = req.body;
+    const { email, senha} = req.body;
 
     if (!email || !senha) {
         return res.status(400).json({
