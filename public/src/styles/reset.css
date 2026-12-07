@@ -5,6 +5,10 @@
     font-family: "Manrope", sans-serif;
 }
 
+html{
+    zoom: 1.45;
+}
+
 footer{
     background-color: var(--neutral-preto);
 }
