@@ -4,6 +4,7 @@
   "description": "",
   "main": "conexao.js",
   "scripts": {
+    "start": "node usuario.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
