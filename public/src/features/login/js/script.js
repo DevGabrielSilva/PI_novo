@@ -9,12 +9,13 @@ if (formCadastro) {
         const nome = document.getElementById("nome").value;
         const email = document.getElementById("email").value;
         const senha = document.getElementById("senha").value;
+        const telefone = document.getElementById("telefone").value;
 
         try {
             const resposta = await fetch("/api/cadastrar", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ nome: nome, email: email, senha: senha })
+                body: JSON.stringify({ nome: nome, email: email, senha: senha, telefone: telefone })
             });
 
             const dados = await resposta.json();
