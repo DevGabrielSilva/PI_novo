@@ -2,7 +2,7 @@ import express from 'express';
 import conexao from './conexao.js';
 
 const app = express()
-const PORTA = 3001;
+const PORTA = 3000;
 
 app.use(express.json());
 
