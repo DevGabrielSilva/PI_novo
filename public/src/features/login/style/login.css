@@ -1,0 +1,73 @@
+@import url(../../../styles/global.css);
+@import url(../../../styles/utilities.css);
+@import url(../../../styles/reset.css);
+
+
+.corpo{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 100px;
+}
+
+.containerInfo{
+    display:flex;
+    flex-direction: column;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 30px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+.container{
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 30px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+h2{
+    text-align: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.msgLogin{
+    text-align: center;
+    width: 100%;
+    margin-bottom: 50px;
+}
+
+input{
+    width: 100%;
+    padding:10px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button{
+    width: 100%;
+    padding: 10px;
+}
+
+.link{
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+}
+
+#mensagem{
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+}

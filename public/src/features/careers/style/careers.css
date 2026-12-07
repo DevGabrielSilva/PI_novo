@@ -1,0 +1,393 @@
+@import url(../../../styles/global.css);
+@import url(../../../styles/reset.css);
+@import url(../../../styles/utilities.css);
+
+
+
+.principal{
+    background-color: var(--netral-branco-acinzentado);
+}
+
+
+/*Titulo da página de vagas*/
+.titulo-vagas{
+    background-color: var(--branco);
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 30px;
+    max-width: 100%;
+}
+/*Topo do título da página de vagas*/
+.topo-titulo{
+    background-color: var(--primary-amarelo);
+    border-radius: 10px;
+    border: 1px solid var(--primary-amarelo);
+    color: var(--neutral-preto);
+    display: flex;
+    font-size: 14px;
+    gap: 10px;
+    margin-bottom: 10px;
+    margin-top: 20px;
+    margin-left: 20px;
+    width:16%;
+}
+
+/*Ligação do "linha-titulo" com o "botoes-cabecalho"*/
+.juncao-titulo{
+    display: flex;
+    position: relative;
+}
+
+
+/*titulo principal da página de vagas*/
+.linha-titulo{
+    margin-left: 20px;
+    margin-bottom: 20px;
+    max-width: 100%;
+}
+
+.linha-titulo p{
+    color: var(--neutral-cinza);
+    font-size: 15px;
+    margin-top: 10px;
+    max-width: 37%;
+}
+
+/*Botões do cabeçalho da página de vagas*/
+.botoes-cabecalho{
+   position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    gap: 10px;
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 10px;
+}
+
+.botao-vagas-disponiveis{
+    background-color: var(--primary-laranja);
+    color: var(--branco);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.botao-publicar-vagas{
+    background-color: var(--neutral-cinza-frio);
+    color: var(--neutral-cinza);
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+
+
+
+/*Filtros de vagas*/
+.filtros-vagas {
+    display: grid;
+    grid-template-columns: minmax(280px, 2fr) minmax(180px, 1fr) 
+                           minmax(150px, 0.8fr) 120px;
+    align-items: end;
+    gap: 14px;
+
+    width: 100%;
+    padding: 16px 14px;
+
+    background-color: var(--branco);
+    border-bottom: 1px solid var(--neutral-cinza-frio);
+}
+
+/* Cada campo do formulário */
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.campo-filtro label {
+    color: var(--neutral-preto);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Campo de busca */
+.input-com-icone {
+    position: relative;
+    width: 100%;
+}
+
+.icone-busca {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    z-index: 1;
+
+    color: var(--neutral-cinza);
+    font-size: 20px;
+    pointer-events: none;
+
+    transform: translateY(-50%);
+}
+
+.input-com-icone input {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px 0 39px;
+
+    color: var(--neutral-preto);
+    background-color: var(--branco);
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 7px;
+    outline: none;
+
+    font-size: 13px;
+}
+
+.input-com-icone input::placeholder {
+    color: var(--neutral-cinza);
+}
+
+/* Campos select */
+.campo-filtro select {
+    width: 100%;
+    height: 42px;
+    padding: 0 36px 0 14px;
+
+    color: var(--neutral-preto);
+    background-color: var(--branco);
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 7px;
+    outline: none;
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Destaque quando o campo for selecionado */
+.input-com-icone input:focus,
+.campo-filtro select:focus {
+    border-color: var(--primary-laranja);
+    box-shadow: 0 0 0 3px rgba(255, 80, 0, 0.12);
+}
+
+/* Botão de limpar */
+.botao-limpar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: 100%;
+    height: 38px;
+
+    color: var(--neutral-preto);
+    background-color: var(--branco);
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.botao-limpar span {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.botao-limpar:hover {
+    color: var(--branco);
+    background-color: var(--neutral-preto);
+}
+
+
+
+
+
+/* Corpo da seção de vagas */
+.secao-vagas {
+    width: 100%;
+    padding: 16px;
+}
+
+/* Cabeçalho acima dos cartões */
+.cabecalho-vagas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    color: var(--neutral-cinza );
+    font-size: 13px;
+}
+
+.cabecalho-vagas p {
+    font-size: 15px;
+}
+
+.cabecalho-vagas span {
+    font-size: 12px;
+}
+
+/* Grade de cartões */
+.lista-vagas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* Cartão de cada vaga */
+.card-vaga {
+    display: flex;
+    flex-direction: column;
+    min-height: 240px;
+    padding: 24px;
+    background-color: var(--branco);
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Primeira linha do cartão */
+.topo-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    color: var(--branco);
+    background-color: var(--Success);
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.topo-card time {
+    color: var(--neutral-cinza);
+    font-size: 11px;
+}
+
+/* Título */
+.card-vaga h2 {
+    margin-bottom: 10px;
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+/* Categoria e localização */
+.informacoes-vaga {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    color: var(--neutral-cinza);
+    font-size: 13px;
+}
+
+.categoria {
+    padding: 5px 10px;
+    color: var(--neutral-preto);
+    background-color: var(--primary-amarelo);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.separador {
+    color: var(--neutral-cinza);
+}
+
+/* Descrição */
+.descricao {
+    color: var(--neutral-cinza);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Rodapé do cartão */
+.rodape-card {
+    display: flex;
+    align-items: center;
+    background-color: var(--branco);
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--neutral-cinza-frio);
+}
+
+.rodape-card span {
+    color: var(--neutral-cinza);
+    font-size: 11px;
+}
+
+/* Botão */
+.rodape-card a{
+    padding: 12px 24px;
+    color: var(--neutral-preto);
+    background-color: var(--primary-laranja);
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.rodape-card a:hover {
+    background-color: var(--secundary-vermelho);
+    transform: translateY(-2px);
+}
+
+.rodape-card a:active {
+    transform: translateY(0);
+}
+
+/* Adaptação para celular
+@media (max-width: 768px) {
+    .lista-vagas {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .cabecalho-vagas {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .card-vaga {
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .card-vaga h2 {
+        font-size: 20px;
+    }
+
+    .topo-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .rodape-card {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .rodape-card button {
+        width: 100%;
+    }
+} */

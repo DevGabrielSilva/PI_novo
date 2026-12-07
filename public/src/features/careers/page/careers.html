@@ -6,6 +6,7 @@
     <title>Document</title>
     <link rel="stylesheet" href="../../../styles/global.css">
     <link rel="stylesheet" href="../../../styles/utilities.css">
+    <link rel="stylesheet" href="../style/careers.css">
 </head>
 <body>
     <header class="header">
@@ -14,6 +15,261 @@
                 <img src="../../../assets/images/logo.png" alt="JP Obras e Reformas">
             </a>
         </div>
+
+        <nav class="menu">
+        <a href="index.html" class="ativo-inicio">Início</a>
+        <a href="#">Vagas</a>
+        <a href="#">Orçamentos</a>
+        <a href="#">Obras</a>
+    </nav>
+
+    <a href="" class="btn-orcamento">
+            <img src="../../../assets/icons/2_icon.png" alt="">
+            Fazer Orçamento</a>
     </header>
+
+   
+    
+
+    <main class="principal">
+
+        <!--Cabeçalho da página de vagas-->
+        <section class="titulo-vagas">
+
+            
+            <div class="topo-titulo">
+                <img src="#"></img>
+                <p>Obras com orçamento aprovado</p>
+            </div>
+
+            <div class="juncao-titulo">
+
+                <!-- Título e descrição da página de vagas -->
+                <div class="linha-titulo">
+                    <h1>Vagas Disponíveis para mão de obra</h1>
+                    <p>Quando um cliente aprova um orçamento com a JP Obras e Reformas, a vaga é publicada aqui para ajudantes  de pedreiro e profissionais autônomos enviarem sua proposta.</p>
+                </div>
+
+                <!-- Botões do cabeçalho da página de vagas -->
+                <div class="botoes-cabecalho">
+                    <button type="button" class="botao-vagas-disponiveis" id="botao-vagas-disponiveis">Vagas Disponíveis</button>
+
+                    <button type="button" class="botao-publicar-vagas" id="botao-publicar-vagas">Publicar vagas(PJ)</button>
+                </div>
+            </div>
+        </section>
+
+            
+        
+         <!-- Seção de filtros de vagas -->
+        <section class="filtros-vagas" aria-label="Filtros de vagas">
+
+            <div class="campo-filtro campo-busca">
+                <label for="buscar-vaga">Buscar vaga</label>
+
+                <!-- Campo de busca com escrita -->
+                <div class="input-com-icone">
+                    <span class="icone-busca" aria-hidden="true">⌕</span>
+
+                    <input type="search" id="buscar-vaga" name="buscar-vaga" placeholder="Ex.: Ajudante de pedreiro, diária, alvenaria...">
+                </div>
+            </div>
+
+            <!-- Filtro de serviço -->
+            <div class="campo-filtro filtro-servico">
+                <label for="servico">Serviço</label>
+
+                <select id="servico" name="servico">
+                    <option value="">Todos os serviços</option>
+                    <option value="construcao">Construção e Alvenaria</option>
+                    <option value="hidraulica">Hidráulica e Drenagem</option>
+                    <option value="pintura">Pintura e Acabamento</option>
+                    <option value="eletrica">Elétrica</option>
+                </select>
+            </div>
+
+            <!-- Filtro de região -->
+            <div class="campo-filtro filtro-regiao">
+                <label for="regiao">Cidade / Bairro</label>
+
+                <select id="regiao" name="regiao">
+                    <option value="">Todas as regiões</option>
+                    <option value="interlagos">Interlagos</option>
+                    <option value="santo-amaro">Santo Amaro</option>
+                    <option value="saude">Saúde</option>
+                    <option value="jabaquara">Jabaquara</option>
+                </select>
+            </div>
+
+            <!-- Botão de limpar -->
+            <button type="button" class="botao-limpar" id="limpar-filtros">
+                <span aria-hidden="true">↻</span>
+                Limpar
+            </button>
+
+        </section>
+
+            
+            
+        <!-- Seção de vagas disponíveis -->
+        <section class="secao-vagas">
+            <!--Cabeçalho da seção de vagas-->
+            <header class="cabecalho-vagas">
+                <span class="vagas-abertas"><span class="numero-vagas">4</span> vagas abertas</span>
+                <span>Todas vinculadas a orçamentos aprovados</span>
+            </header>
+            
+            <div class="lista-vagas">
+
+                <!-- Vaga 1 -->
+                <article class="card-vaga">
+
+                    <!-- Cabeçalho do card da vaga -->
+                    <div class="topo-card">
+                        <span class="status">Orçamento aprovado</span>
+                        <time datetime="2026-11-25">Publicada em 25/11/2026</time>
+                    </div>
+
+                    <!-- Título da vaga -->
+                    <h2>Ajudante de Pedreiro – Área Gourmet</h2>
+
+                    <!-- Informações da vaga; EX:tipo da vaga e localização -->
+                    <div class="informacoes-vaga">
+                        <span class="categoria">Construção e Alvenaria</span>
+                        <span>Interlagos</span>
+                        <span class="separador">•</span>
+                        <span>São Paulo, SP</span>
+                    </div>
+
+                    <!-- Descrição da vaga -->
+                    <p class="descricao">
+                        Apoio ao pedreiro principal em fundação, preparo de massa,
+                        alvenaria e concretagem de ampliação residencial.
+                        Contratação por diária ou empreitada.
+                    </p>
+
+                    <!-- Rodapé do card da vaga -->
+                    <footer class="rodape-card">
+                        <span>Início imediato</span>
+                        <a type="button" href="#">Enviar proposta</a>
+                    </footer>
+                </article>
+
+                <!-- Vaga 2 -->
+                <article class="card-vaga">
+                    <div class="topo-card">
+                        <span class="status">Orçamento aprovado</span>
+                        <time datetime="2026-11-24">Publicada em 24/11/2026</time>
+                    </div>
+
+                    <h2>Ajudante Geral de Obra – Reforma Interna</h2>
+
+                    <div class="informacoes-vaga">
+                        <span class="categoria">Construção e Alvenaria</span>
+                        <span>Santo Amaro</span>
+                        <span class="separador">•</span>
+                        <span>São Paulo, SP</span>
+                    </div>
+
+                    <p class="descricao">
+                        Apoio ao profissional contratado, transporte de materiais,
+                        organização do canteiro e apoio em assentamento de revestimentos.
+                    </p>
+
+                    <footer class="rodape-card">
+                        <span>Diária • 10 dias previstos</span>
+                        <a type="button" href="#">Enviar proposta</a>
+                    </footer>
+                </article>
+
+                <!-- Vaga 3 -->
+                <article class="card-vaga">
+                    <div class="topo-card">
+                        <span class="status">Orçamento aprovado</span>
+                        <time datetime="2026-11-23">Publicada em 23/11/2026</time>
+                    </div>
+
+                    <h2>Auxiliar de Hidráulica e Drenagem</h2>
+
+                    <div class="informacoes-vaga">
+                        <span class="categoria">Hidráulica e Drenagem</span>
+                        <span>Saúde</span>
+                        <span class="separador">•</span>
+                        <span>São Paulo, SP</span>
+                    </div>
+
+                    <p class="descricao">
+                        Apoio na abertura de valas, passagem de tubulação e instalação
+                        de drenagem em área externa residencial.
+                    </p>
+
+                    <footer class="rodape-card">
+                        <span>Empreitada</span>
+                        <a type="button" href="#">Enviar proposta</a>
+                    </footer>
+                </article>
+
+                <!-- Vaga 4 -->
+                <article class="card-vaga">
+                    <div class="topo-card">
+                        <span class="status">Orçamento aprovado</span>
+                        <time datetime="2026-11-22">Publicada em 22/11/2026</time>
+                    </div>
+
+                    <h2>Ajudante de Pintura e Preparação</h2>
+
+                    <div class="informacoes-vaga">
+                        <span class="categoria">Pintura e Acabamento</span>
+                        <span>Jabaquara</span>
+                        <span class="separador">•</span>
+                        <span>São Paulo, SP</span>
+                    </div>
+
+                    <p class="descricao">
+                        Lixamento de paredes, aplicação de fundo preparador,
+                        proteção de pisos e apoio ao pintor responsável.
+                    </p>
+
+                    <footer class="rodape-card">
+                        <span>Diária • 5 dias previstos</span>
+                        <a type="button" href="#">Enviar proposta</a>
+                    </footer>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="footer">
+
+        <div class="footer-conteudo">
+    
+            <div class="footer-logo">
+                <img src="../../../assets/images/logo branco.png" alt="JP Obras e Reformas">
+    
+                <p>
+                    Plataforma que conecta profissionais da construção civil
+                    e contratantes para obras, manutenções e reformas com
+                    transparência.
+                </p>
+            </div>
+    
+            <div class="footer-nav">
+                <h3>Navegação</h3>
+    
+                <a href="#">Início</a>
+                <a href="#">Vagas disponíveis</a>
+                <a href="#">Solicitar orçamento</a>
+                <a href="#">Portfólio de obras</a>
+                <a href="#">Sobre</a>
+                <a href="#">Entrar / Cadastrar</a>
+            </div>
+    
+            <div class="footer-contato">
+                <h3>Canais de atendimento</h3>
+    
+                <p>💬 WhatsApp comercial e suporte</p>
+            </footer>
 </body>
 </html>
