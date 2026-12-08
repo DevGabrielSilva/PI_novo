@@ -20,6 +20,7 @@
             <nav class="menu">
             <a href="../index.html">Início</a>
             <a href="admin.html">Dashboard</a>
+            <a href="areaCadastro.html" class="ativo-inicio">Cadastro</a>
 
             </nav>
 
@@ -32,6 +33,9 @@
             <div class="container">
                 <section>
                     <form action="" type="submit" id="formPrestador">
+                        <label for="selUsuario">Usuário (conta do profissional)</label>
+                        <select class="btnForm" id="selUsuario" required></select>
+
                         <label for="nome">Nome do profissional:</label>
                         <input type="text" class="btnForm"  id="nome" placeholder="Nome do profissional">
 
@@ -47,11 +51,11 @@
 
                 <section>
                     <form type="submit" id="formPrestadorServico">
-                        <label for="nome">Prestador</label>
-                        <input type="text" class="btnForm" id="btnPrestador" placeholder="Nome do profissional">
+                        <label for="selPrestador">Prestador</label>
+                        <select class="btnForm" id="selPrestador" required></select>
 
-                        <label for="descricao">Serviço</label>
-                        <input type="text" class="btnForm"  id="btnServico" placeholder="">
+                        <label for="selServico">Serviço</label>
+                        <select class="btnForm" id="selServico" required></select>
                         <button type="submit" class="btnCadastrar" id="btnPrestadorServico">Cadastrar</button>
 
                     </form>
@@ -62,16 +66,19 @@
                         <label for="nome">Nome:</label>
                         <input type="text" class="btnForm" id="btnNome" placeholder="Nome">
 
-                        <label for="descricao">Email:</label>
-                        <input type="email" class="btnForm" id="btnDescricao" placeholder="Email">
+                        <label for="btnDescricao">Descrição:</label>
+                        <input type="text" class="btnForm" id="btnDescricao" placeholder="Descrição">
                         <button type="submit" class="btnCadastrar" id="btnServico">Cadastrar</button>
                     </form>
                 </section>
 
                 <section>
                     <form action="" id="formVaga">
-                        <label for="nome">Titulo:</label>
-                        <input type="text" class="btnForm" id="btnTitulo" placeholder="Nome do profissional">
+                        <label for="selServicoVaga">Serviço</label>
+                        <select class="btnForm" id="selServicoVaga" required></select>
+
+                        <label for="btnTitulo">Titulo:</label>
+                        <input type="text" class="btnForm" id="btnTitulo" placeholder="Título da vaga">
 
                         <label for="descricao">Descrição</label>
                         <input type="text" class="btnForm"  id="btnDescricao" placeholder="">
@@ -80,13 +87,15 @@
                         <input type="text" class="btnForm" id="btnCidade" placeholder="Cidade">
 
                         <label for="descricao">Data de publicação</label>
-                        <input type="text" class="btnForm" id="btnData" placeholder="Cidade">
+                        <input type="date" class="btnForm" id="btnData">
 
                         <button type="submit" class="btnCadastrar" id="btnVaga">Cadastrar</button>
                     </form>
                 </section>
             </div>
+            <p id="mensagem-cadastro"></p>
         </main>
+        <script src="../js/areaCadastro.js"></script>
 
 
         

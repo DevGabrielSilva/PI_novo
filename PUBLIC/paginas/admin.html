@@ -13,71 +13,57 @@
 <!-- HEADER -->
 
 <header class="header">
-    <div class="logo">
-        <a href="../index.html">
-        <img src="../imagens/logo.png" alt="JP Obras e Reformas">    
-        </a>
-        
-    </div>
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../imagens/logo.png" alt="JP Obras e Reformas">
+                </a>
+            </div>
 
-    <nav class="menu">
-        <a href="../index.html">Início</a>
-        <a href="careers.html">Vagas</a>
-        <a href="request.html">Orçamentos</a>
-        <a href="portfolio.html">Obras</a>
-        <a href="about.html">Sobre</a>
-    </nav>
+            <nav class="menu">
+            <a href="../index.html">Início</a>
+            <a href="admin.html" class="ativo-inicio">Dashboard</a>
+            <a href="areaCadastro.html">Cadastro</a>
 
-    <a href="request.html" class="btn-orcamento">
-        <img src="../icones/orcamento.png" alt="">
-        Fazer Orçamento</a>
-</header>
+            </nav>
+
+            <a href="login.html" class="btnEntrar">Entrar</a>
+                
+            </header>
 
     <main class="principal">
         <section class="titulo-painel">
-            <h1>Painel de gerenciamento</h1>
-            <p>Gerencie vagas, serviços e veja os usuários cadastrados.</p>
+            <h1>Dashboard</h1>
+            <p>Acompanhe vagas, prestadores e serviços em andamento. Para cadastrar, use a <a href="areaCadastro.html">área de cadastro</a>.</p>
         </section>
-
-        <div class="abas">
-            <button type="button" class="ativo" data-aba="vagas">Vagas</button>
-            <button type="button" data-aba="servicos">Serviços</button>
-            <button type="button" data-aba="usuarios">Usuários</button>
-        </div>
 
         <p id="mensagem-painel"></p>
 
-        <section class="painel" id="painel-vagas">
-            <form class="form-painel" id="form-vaga">
-                <input type="hidden" id="vaga-id">
-                <input type="text" id="vaga-titulo" placeholder="Título da vaga" required>
-                <select id="vaga-servico" required></select>
-                <input type="text" id="vaga-cidade" placeholder="Cidade">
-                <input type="text" id="vaga-descricao" placeholder="Descrição">
-                <button type="submit">Salvar vaga</button>
-                <button type="button" class="cancelar" id="cancelar-vaga">Limpar</button>
-            </form>
+        <section class="painel">
+            <h2>Vagas publicadas</h2>
             <table class="tabela">
-                <thead><tr><th>Título</th><th>Serviço</th><th>Cidade</th><th>Ações</th></tr></thead>
+                <thead><tr><th>Título</th><th>Serviço</th><th>Cidade</th><th>Publicada em</th><th>Ações</th></tr></thead>
                 <tbody id="lista-vagas"></tbody>
             </table>
         </section>
 
-        <section class="painel" id="painel-servicos" hidden>
-            <form class="form-painel" id="form-servico">
-                <input type="hidden" id="servico-id">
-                <input type="text" id="servico-nome" placeholder="Nome do serviço" required>
-                <input type="text" id="servico-descricao" placeholder="Descrição">
-                <button type="submit">Salvar serviço</button>
-                <button type="button" class="cancelar" id="cancelar-servico">Limpar</button>
-            </form>
+        <section class="painel">
+            <h2>Serviços em andamento</h2>
             <table class="tabela">
-                <thead><tr><th>Nome</th><th>Descrição</th><th>Ações</th></tr></thead>
+                <thead><tr><th>Serviço</th><th>Descrição</th><th>Prestadores vinculados</th><th>Ações</th></tr></thead>
                 <tbody id="lista-servicos"></tbody>
             </table>
         </section>
 
-        <section class="painel" id="painel-usuarios" hidden>
+        <section class="painel">
+            <h2>Prestadores</h2>
+            <table class="tabela">
+                <thead><tr><th>Nome</th><th>Cidade</th><th>Descrição</th><th>Serviços</th><th>Ações</th></tr></thead>
+                <tbody id="lista-prestadores"></tbody>
+            </table>
+        </section>
+
+        <section class="painel">
+            <h2>Usuários cadastrados</h2>
             <table class="tabela">
                 <thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Cadastro</th></tr></thead>
                 <tbody id="lista-usuarios"></tbody>

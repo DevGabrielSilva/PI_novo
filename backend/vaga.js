@@ -23,8 +23,8 @@ app.post("/vaga", async (req, res) => {
     const { id_servico, titulo, descricao, cidade, data_publicacao } = req.body
 
     try {
-        const sql = 'insert into vaga (id_servico, titulo, descricao, cidade) values (?, ?, ?, ?)'
-        const [resultado] = await conexao.query(sql, [id_servico, titulo, descricao, cidade])
+        const sql = 'insert into vaga (id_servico, titulo, descricao, cidade, data_publicacao) values (?, ?, ?, ?, coalesce(?, current_date))'
+        const [resultado] = await conexao.query(sql, [id_servico, titulo, descricao, cidade, data_publicacao || null])
 
         res.status(200).json({
             mensagem: "Opção de vaga inserida",

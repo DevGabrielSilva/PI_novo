@@ -170,3 +170,16 @@ form {
 .container section:first-child .btnCadastrar {
     width: 100%;
 }
+.container select + label {
+    margin-top: 15px;
+}
+
+#mensagem-cadastro {
+    color: var(--Success);
+    margin: 14px auto 0;
+    max-width: 1200px;
+}
+
+#mensagem-cadastro.erro {
+    color: var(--Error);
+}
