@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de obras | JP Obras e Reformas</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/utilities.css">
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+<body>
+<!-- HEADER -->
+
+<header class="header">
+    <div class="logo">
+        <a href="../index.html">
+        <img src="../imagens/logo.png" alt="JP Obras e Reformas">    
+        </a>
+        
+    </div>
+
+    <nav class="menu">
+        <a href="../index.html">Início</a>
+        <a href="careers.html">Vagas</a>
+        <a href="request.html">Orçamentos</a>
+        <a href="portfolio.html" class="ativo-inicio">Obras</a>
+        <a href="about.html">Sobre</a>
+    </nav>
+
+    <a href="request.html" class="btn-orcamento">
+        <img src="../icones/orcamento.png" alt="">
+        Fazer Orçamento</a>
+</header>
+
+    <main class="principal">
+        <section class="titulo-obras">
+            <div class="topo-titulo">
+                <img src="../icones/maleta.svg" alt="">
+                <p>Obras e Portfólio</p>
+            </div>
+            <h1>Obras realizadas pela JP Obras e Reformas</h1>
+            <p>Veja alguns projetos de ampliação, reforma e acabamento. Use o filtro para ver cada tipo de obra.</p>
+        </section>
+
+        <section class="filtros-obras" aria-label="Filtrar obras por tipo">
+            <button type="button" class="ativo" data-filtro="todas">Todas</button>
+            <button type="button" data-filtro="garagem">Ampliação</button>
+            <button type="button" data-filtro="reforma">Reforma</button>
+            <button type="button" data-filtro="eletrica">Elétrica e pintura</button>
+        </section>
+
+        <section class="grade-obras">
+            <article class="card-obra" data-tipo="garagem">
+                <img src="../imagens/14_amplia__o_de_garagem_e__rea_gourmet_em_interlagos__s_o_paulo.png" alt="Ampliação de garagem e área gourmet">
+                <div class="card-obra-texto">
+                    <span>Ampliação</span>
+                    <h3>Ampliação de garagem e área gourmet</h3>
+                    <p>Interlagos, São Paulo</p>
+                    <p>Garagem ampliada com churrasqueira de tijolinho, bancada e área de convivência integrada.</p>
+                </div>
+            </article>
+            <article class="card-obra" data-tipo="reforma">
+                <img src="../imagens/15_reforma_interna_com_ilumina__o_e_pintura_em_santo_amaro__s_o_paulo.png" alt="Reforma interna com iluminação e pintura">
+                <div class="card-obra-texto">
+                    <span>Reforma</span>
+                    <h3>Reforma interna com iluminação e pintura</h3>
+                    <p>Santo Amaro, São Paulo</p>
+                    <p>Sala renovada com nova pintura, iluminação embutida e piso revisado.</p>
+                </div>
+            </article>
+            <article class="card-obra" data-tipo="eletrica">
+                <img src="../imagens/4_reforma_interna__el_trica_e_pintura_em_santo_amaro.png" alt="Reforma interna: elétrica e pintura">
+                <div class="card-obra-texto">
+                    <span>Elétrica e pintura</span>
+                    <h3>Reforma interna: elétrica e pintura</h3>
+                    <p>Santo Amaro, São Paulo</p>
+                    <p>Troca de tomadas e interruptores, nova pintura e acabamento das paredes.</p>
+                </div>
+            </article>
+            <article class="card-obra" data-tipo="reforma">
+                <img src="../imagens/6_profissional_de_constru__o_e_cliente_alinhando_projeto_de_reforma_residencial.png" alt="Reforma residencial com projeto alinhado ao cliente">
+                <div class="card-obra-texto">
+                    <span>Reforma</span>
+                    <h3>Reforma residencial com projeto alinhado ao cliente</h3>
+                    <p>São Paulo</p>
+                    <p>Alinhamento do projeto com a cliente durante a fase de obra, com estrutura e alvenaria em andamento.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script>
+        const botoes = document.querySelectorAll('.filtros-obras button');
+        const cards = document.querySelectorAll('.card-obra');
+        botoes.forEach(botao => {
+            botao.addEventListener('click', () => {
+                botoes.forEach(b => b.classList.remove('ativo'));
+                botao.classList.add('ativo');
+                cards.forEach(card => {
+                    const mostrar = botao.dataset.filtro === 'todas' || card.dataset.tipo === botao.dataset.filtro;
+                    card.classList.toggle('oculto', !mostrar);
+                });
+            });
+        });
+    </script>
+
+
+    <!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-conteudo">
+
+        <div class="footer-logo">
+            <img src="../imagens/logo branco.png" alt="JP Obras e Reformas">
+
+            <p>
+                Plataforma que conecta profissionais da construção civil
+                e contratantes para obras, manutenções e reformas com
+                transparência.
+            </p>
+        </div>
+
+        <div class="footer-nav">
+            <h3>Navegação</h3>
+
+            <a href="../index.html">Início</a>
+            <a href="careers.html">Vagas disponíveis</a>
+            <a href="request.html">Solicitar orçamento</a>
+            <a href="portfolio.html">Portfólio de obras</a>
+            <a href="about.html">Sobre</a>
+            <a href="login.html">Entrar / Cadastrar</a>
+        </div>
+
+        <div class="footer-contato">
+            <h3>Canais de atendimento</h3>
+
+            <p>💬 WhatsApp comercial e suporte</p>
+            <p>📷 Instagram @jpobrase.reformas</p>
+            <p>📍 Zona Sul — São Paulo, SP</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 JP Obras e Reformas. Construindo seus planos.</p>
+
+        <p>Projeto Integrador — Equipe Beta</p>
+    </div>
+
+</footer>
+</body>
+</html>

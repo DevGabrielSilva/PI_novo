@@ -1,0 +1,109 @@
+@import url(global.css);
+@import url(reset.css);
+@import url(utilities.css);
+
+.principal{
+    background-color: var(--netral-branco-acinzentado);
+    padding: 30px 40px 50px;
+}
+
+.titulo-painel h1{
+    font: var(--h1);
+    margin-bottom: 6px;
+}
+
+.titulo-painel p{
+    color: var(--neutral-cinza);
+}
+
+.abas{
+    display: flex;
+    gap: 10px;
+    margin: 24px 0 16px;
+}
+
+.abas button{
+    background-color: var(--branco);
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 10px 20px;
+}
+
+.abas button.ativo{
+    background-color: var(--primary-laranja);
+    border-color: var(--primary-laranja);
+    font-weight: bold;
+}
+
+.painel{
+    background-color: var(--branco);
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.painel[hidden]{
+    display: none;
+}
+
+.form-painel{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.form-painel input,
+.form-painel select{
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 8px;
+    flex: 1 1 180px;
+    font-size: 14px;
+    padding: 10px;
+}
+
+.form-painel button,
+.tabela button{
+    background-color: var(--primary-laranja);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 9px 16px;
+}
+
+.form-painel .cancelar,
+.tabela .excluir{
+    background-color: var(--Err-Soft);
+    color: var(--Error);
+}
+
+.tabela{
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.tabela th,
+.tabela td{
+    border-bottom: 1px solid var(--neutral-cinza-frio);
+    font-size: 14px;
+    padding: 10px 8px;
+    text-align: left;
+}
+
+.tabela th{
+    color: var(--neutral-cinza);
+}
+
+.tabela td:last-child{
+    display: flex;
+    gap: 8px;
+}
+
+#mensagem-painel{
+    color: var(--Error);
+    margin-bottom: 10px;
+    min-height: 20px;
+}

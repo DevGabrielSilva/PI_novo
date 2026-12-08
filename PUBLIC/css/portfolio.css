@@ -1,0 +1,104 @@
+@import url(global.css);
+@import url(reset.css);
+@import url(utilities.css);
+
+.principal{
+    background-color: var(--netral-branco-acinzentado);
+}
+
+.titulo-obras{
+    background-color: var(--branco);
+    padding: 30px 40px;
+}
+
+.titulo-obras h1{
+    font: var(--h1);
+    margin: 10px 0;
+}
+
+.titulo-obras p{
+    color: var(--neutral-cinza);
+    max-width: 600px;
+}
+
+.filtros-obras{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px 40px 0;
+}
+
+.filtros-obras button{
+    background-color: var(--branco);
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 20px;
+    color: var(--neutral-preto);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 8px 18px;
+}
+
+.filtros-obras button:hover{
+    border-color: var(--primary-laranja);
+}
+
+.filtros-obras button.ativo{
+    background-color: var(--primary-laranja);
+    border-color: var(--primary-laranja);
+    font-weight: bold;
+}
+
+.grade-obras{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 24px 40px 50px;
+}
+
+.card-obra{
+    background-color: var(--branco);
+    border: 1px solid var(--neutral-cinza-frio);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-obra img{
+    display: block;
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.card-obra-texto{
+    padding: 16px;
+}
+
+.card-obra-texto span{
+    background-color: var(--primary-amarelo);
+    border-radius: 10px;
+    font-size: 12px;
+    padding: 3px 10px;
+}
+
+.card-obra-texto h3{
+    font: var(--h3);
+    margin: 12px 0 6px;
+}
+
+.card-obra-texto p{
+    color: var(--neutral-cinza);
+    font-size: 14px;
+}
+
+.card-obra.oculto{
+    display: none;
+}
+
+.topo-titulo{
+    background-color: var(--primary-amarelo);
+    border-radius: 10px;
+    display: inline-flex;
+    font-size: 14px;
+    gap: 10px;
+    padding: 4px 12px;
+}
