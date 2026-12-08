@@ -193,3 +193,9 @@ color: var(--neutral-preto);
 }
 .btn-orcamento img{width:16px;height:16px}
 .etiqueta img,.btn-text img,.topo-titulo img{width:16px;height:16px}
+
+.footer-contato p img{
+    height: 16px;
+    vertical-align: middle;
+    width: 16px;
+}
