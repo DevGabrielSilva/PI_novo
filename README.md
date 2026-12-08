@@ -7,7 +7,7 @@ Site da JP Obras e Reformas (Projeto Integrador, Equipe Beta).
 ```
 backend/    servidor Node/Express (usuario.js é o arquivo principal) e conexão com o MySQL
 database/   script SQL para criar o banco
-PUBLIC/   o site: index.html, paginas/, css/, js/, imagens/, icones/
+PUBLIC/   o site: todas as páginas .html, css/, js/, imagens/, icones/
 docs/       documentos do projeto (ABNT, manual da marca)
 ```
 
@@ -28,4 +28,4 @@ O servidor entrega o site e a API (`/usuario`, `/servico`, `/prestador`, `/prest
 
 ## Páginas
 
-`PUBLIC/index.html` (início) e, em `PUBLIC/paginas/`: about, careers (vagas), request (orçamento), login, cadastro, esqueceu-senha, areaCadastro, portfolio e admin (as duas últimas ainda são páginas provisórias).
+Todas as páginas ficam em `PUBLIC/`: index (início), about (sobre), careers (vagas), request (orçamento), portfolio (obras), login, cadastro, esqueceu-senha, areaCadastro (cadastros) e admin (dashboard).
