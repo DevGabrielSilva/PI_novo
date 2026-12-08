@@ -1,38 +1,31 @@
 # Projeto Integrador: JP Obras e Reformas
 
-Repositório do Projeto Integrador da Equipe Beta, que trata da criação de um site para a empresa **JP Obras e Reformas**.
+Site da JP Obras e Reformas (Projeto Integrador, Equipe Beta).
 
-## Estado atual
-
-Por enquanto o repositório contém **apenas a documentação** do projeto. O código do site ainda não foi adicionado.
-
-## Conteúdo
+## Pastas
 
 ```
-ProjetoIntegrador/
-└── Documentação/
-    ├── ProjetoIntegrador_EquipeBeta_ABNT 1 1.docx
-    └── Manual_da_Marca_JP_Obras_e_Reformas (1) 1.pptx
+backend/    servidor Node/Express (usuario.js é o arquivo principal) e conexão com o MySQL
+database/   script SQL para criar o banco
+frontend/   o site: index.html, paginas/, css/, js/, imagens/, icones/
+docs/       documentos do projeto (ABNT, manual da marca)
 ```
 
-| Arquivo | Descrição |
-| --- | --- |
-| `ProjetoIntegrador_EquipeBeta_ABNT 1 1.docx` | Documento do projeto, formatado nas normas ABNT |
-| `Manual_da_Marca_JP_Obras_e_Reformas (1) 1.pptx` | Manual da marca da JP Obras e Reformas (apresentação) |
+## Como rodar
 
-## Como usar
+1. Ter o Node.js e o MySQL instalados e o MySQL ligado (usuário `root`, sem senha, como está em `backend/conexao.js`).
+2. Criar o banco: `mysql -u root < database/jp_obras_reforma_banco_de_dados.sql`
+   (ou abrir o arquivo no MySQL Workbench e executar).
+3. Instalar e iniciar o servidor:
+   ```
+   cd backend
+   npm install
+   npm start
+   ```
+4. Abrir http://localhost:3000
 
-Baixe os arquivos e abra o `.docx` no Word (ou Google Docs) e o `.pptx` no PowerPoint (ou Google Slides).
+O servidor entrega o site e a API (`/usuario`, `/servico`, `/prestador`, `/prestadorServico`, `/vaga`, `/api/cadastrar`, `/api/login`).
 
-## Captura de tela
+## Páginas
 
-<!-- Quando o site existir, adicione aqui um print. -->
-
-## Próximos passos
-
-- Desenvolver o site da JP Obras e Reformas
-- Adicionar o código ao repositório e atualizar este README com as tecnologias e instruções de execução
-
-## Autor
-
-[Fernando3M](https://github.com/Fernando3M)
+`frontend/index.html` (início) e, em `frontend/paginas/`: about, careers (vagas), request (orçamento), login, cadastro, esqueceu-senha, areaCadastro, portfolio e admin (as duas últimas ainda são páginas provisórias).
