@@ -191,3 +191,5 @@ color: var(--neutral-preto);
         height: 38px;
     }
 }
+.btn-orcamento img{width:16px;height:16px}
+.etiqueta img,.btn-text img,.topo-titulo img{width:16px;height:16px}

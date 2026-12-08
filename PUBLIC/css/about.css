@@ -59,7 +59,7 @@ color: var(--neutral-preto);
 .container-main{
     justify-content: center;
     align-items: center;
-    padding: 64px 0;
+    padding: 64px 40px;
     display: flex;
     gap: 32px;
 }
@@ -262,3 +262,11 @@ h1{
     color: var(--neutral-cinza);
 }
 
+
+.container-image img{
+    display: block;
+    height: auto;
+    max-width: 493px;
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+}

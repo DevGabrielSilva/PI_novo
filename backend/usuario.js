@@ -10,7 +10,7 @@ import prestadorServico from './prestadorServico.js';
 const app = express();
 const PORTA = 3000;
 const diretorioAtual = path.dirname(fileURLToPath(import.meta.url));
-const diretorioPublic = path.resolve(diretorioAtual, '..', 'frontend');
+const diretorioPublic = path.resolve(diretorioAtual, '..', 'PUBLIC');
 
 app.use(express.json())
 app.use(express.static(diretorioPublic))
@@ -93,7 +93,7 @@ app.post("/api/login", async (req, res) => {
 app.get("/usuario", async (req, res) => {
     try {
 
-        const [linhas] = await conexao.query('select * from usuario');
+        const [linhas] = await conexao.query('select id_usuario, nome, email, telefone, data_cadastro from usuario');
 
         res.json(linhas);
     } catch (erro) {
