@@ -1,11 +1,11 @@
-import express from 'express';
-import conexao from './conexao.js';
+import { Router } from 'express';
+import conexao from '../config/conexao.js';
 
-const app = express.Router();
+const router = Router();
 
-export default app;
 
-app.get("/prestadorServico", async (req, res) => {
+
+router.get("/prestadorServico", async (req, res) => {
     try {
         const [linhas] = await conexao.query('select * from prestador_servico')
         res.json(linhas);
@@ -16,7 +16,7 @@ app.get("/prestadorServico", async (req, res) => {
     }
 })
 
-app.post("/prestadorServico", async (req, res) => {
+router.post("/", async (req, res) => {
 
     const { id_prestador, id_servico} = req.body
 
@@ -42,7 +42,7 @@ app.post("/prestadorServico", async (req, res) => {
 })
 
 
-app.put('/prestadorServico/:id', async (req, res) => {
+router.put('/:id', async (req, res) => {
     const { id } = req.params
     const {id_prestador, id_servico} = req.body
     try {
@@ -67,7 +67,7 @@ app.put('/prestadorServico/:id', async (req, res) => {
 
 })
 
-app.delete('/prestadorservico/:id', async (req, res) => {
+router.delete('/:id', async (req, res) => {
     const {id} = req.params
 
     try {
@@ -89,3 +89,5 @@ app.delete('/prestadorservico/:id', async (req, res) => {
         })
     }
 })
+
+export default router;

@@ -61,13 +61,13 @@
                             <p>Fale com a equipe JP Obras pelo WhatsApp e tire dúvidas.</p>
                         </div>
                         <div class="chamada-btn">
-                            <a href="#" class="botao botao-amarelo">Chamar no WhatsApp</a>
+                            <a href="#" class="botao botao-amarelo" id="botao-whatsapp">Chamar no WhatsApp</a>
                         </div>
                     </div>
 
                 </div>
 
-                <form action="" class="form">
+                <form action="" class="form" id="form-orcamento">
                     <div class="solicitacao">
                         <div class="solicitacao-chamada">
                             <h2>Dados da solicitação</h2>
@@ -82,7 +82,7 @@
                     <hr>
 
                     <p>Tipo de serviço</p>
-                    <select>
+                    <select id="servico">
                         <option selected disabled>
                             Selecione o serviço necessário
                         </option>
@@ -94,15 +94,15 @@
                     </select>
 
                     <p>Endereço ou bairro da obra</p>
-                    <input type="text" placeholder="Rua das Palmeiras, 120 - Interlagos, Sao Paulo - SP">
+                    <input type="text" id="endereco" placeholder="Rua das Palmeiras, 120 - Interlagos, Sao Paulo - SP">
 
                     <p>Descricao do que precisa ser feito</p>
-                    <input type="text"
+                    <input type="text" id="descricao"
                         placeholder="Detalhe o tamanho aproximado da área, tipo de imóvel (casa, apartamento, condomínio), urgência e se busca diária ou empreitada...">
                     <p>*Orçamentos sujeitos a verificação presencial.</p>
 
                     <p>Profissional de preferencia (opcional)</p>
-                    <input type="text" placeholder="Selecione o serviço necessário">
+                    <input type="text" id="profissional" placeholder="Selecione o serviço necessário">
 
                     <hr>
 
@@ -164,6 +164,8 @@
         </div>
 
     </footer>
+
+    <script src="js/orcamento.js"></script>
 
 </body>
 
