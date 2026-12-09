@@ -31,17 +31,12 @@ if (formOrcamento) {
     });
 }
 
-// botoes "Fazer Orçamento" e "Falar/Chamar no WhatsApp" de todas as paginas
+// botoes "Falar no WhatsApp" / "Chamar no WhatsApp"
 const links = document.querySelectorAll("a");
 links.forEach(function (link) {
     const texto = link.textContent.toLowerCase();
 
-    if (link.classList.contains("btn-orcamento")) {
-        link.addEventListener("click", function (evento) {
-            evento.preventDefault();
-            abrirWhatsapp("Olá! Gostaria de pedir um orçamento.");
-        });
-    } else if (texto.indexOf("whatsapp") !== -1) {
+    if (texto.indexOf("whatsapp") !== -1) {
         link.addEventListener("click", function (evento) {
             evento.preventDefault();
             abrirWhatsapp("Olá! Vim pelo site e gostaria de falar com a equipe JP Obras.");
