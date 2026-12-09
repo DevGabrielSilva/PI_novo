@@ -83,7 +83,7 @@ router.post("/", async (req, res) => {
 router.get("/", async (req, res) => {
     try {
 
-        const [linhas] = await conexao.query('select * from usuario');
+        const [linhas] = await conexao.query('select id_usuario, nome, email, telefone, data_cadastro from usuario');
 
         res.json(linhas);
     } catch (erro) {
