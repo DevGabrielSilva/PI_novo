@@ -3,13 +3,13 @@
 const numeroWhatsapp = "5511900000000";
 
 const formOrcamento = document.getElementById("form-orcamento");
-const botaoWhatsapp = document.getElementById("botao-whatsapp");
 
 function abrirWhatsapp(mensagem) {
     const link = "https://wa.me/" + numeroWhatsapp + "?text=" + encodeURIComponent(mensagem);
     window.open(link, "_blank");
 }
 
+// formulario da pagina de orcamento: abre o WhatsApp com os dados preenchidos
 if (formOrcamento) {
     formOrcamento.addEventListener("submit", function (evento) {
         evento.preventDefault();
@@ -31,9 +31,20 @@ if (formOrcamento) {
     });
 }
 
-if (botaoWhatsapp) {
-    botaoWhatsapp.addEventListener("click", function (evento) {
-        evento.preventDefault();
-        abrirWhatsapp("Olá! Vim pelo site e gostaria de falar com a equipe JP Obras.");
-    });
-}
+// botoes "Fazer Orçamento" e "Falar/Chamar no WhatsApp" de todas as paginas
+const links = document.querySelectorAll("a");
+links.forEach(function (link) {
+    const texto = link.textContent.toLowerCase();
+
+    if (link.classList.contains("btn-orcamento")) {
+        link.addEventListener("click", function (evento) {
+            evento.preventDefault();
+            abrirWhatsapp("Olá! Gostaria de pedir um orçamento.");
+        });
+    } else if (texto.indexOf("whatsapp") !== -1) {
+        link.addEventListener("click", function (evento) {
+            evento.preventDefault();
+            abrirWhatsapp("Olá! Vim pelo site e gostaria de falar com a equipe JP Obras.");
+        });
+    }
+});
