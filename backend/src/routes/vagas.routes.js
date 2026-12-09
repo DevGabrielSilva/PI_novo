@@ -1,11 +1,10 @@
-import express from 'express';
-import conexao from './conexao.js'
+import express, { Router } from 'express';
+import conexao from '../config/conexao.js'
 
-const app = express.Router();
+const router = Router();
 
-export default app;
 
-app.get("/vaga", async (req, res) => {
+router.get("/vaga", async (req, res) => {
     try {
         const [linhas] = await conexao.query('select * from vaga');
         res.json(linhas);
@@ -18,13 +17,13 @@ app.get("/vaga", async (req, res) => {
     }
 })
 
-app.post("/vaga", async (req, res) => {
+router.post("/", async (req, res) => {
 
     const { id_servico, titulo, descricao, cidade, data_publicacao } = req.body
 
     try {
-        const sql = 'insert into vaga (id_servico, titulo, descricao, cidade, data_publicacao) values (?, ?, ?, ?, coalesce(?, current_date))'
-        const [resultado] = await conexao.query(sql, [id_servico, titulo, descricao, cidade, data_publicacao || null])
+        const sql = 'insert into vaga (id_servico, titulo, descricao, cidade) values (?, ?, ?, ?)'
+        const [resultado] = await conexao.query(sql, [id_servico, titulo, descricao, cidade])
 
         res.status(200).json({
             mensagem: "Opção de vaga inserida",
@@ -44,7 +43,7 @@ app.post("/vaga", async (req, res) => {
     }
 })
 
-app.put('/vaga/:id', async (req, res) => {
+router.put('/:id', async (req, res) => {
     const { id } = req.params
     const { id_servico, titulo, descricao, cidade, data_publicacao } = req.body
 
@@ -69,24 +68,27 @@ app.put('/vaga/:id', async (req, res) => {
     }
 })
 
-app.delete('/vaga/:id', async (req, res) => {
+router.delete('/:id', async (req, res) => {
     const { id } = req.params
     try {
         const sql = 'delete from vaga where id_vaga = ?'
         const [exclusao] = await conexao.query(sql, [id])
 
-        res.json({
-            mensagem: 'Vaga excluida com sucesso'
-        })
-
         if (exclusao.affectedRows === 0) {
             return res.status(404).json({
-                mensagem: 'Vaga inexistente'
-            })
+                mensagem: "Vaga inexistente"
+            });
         }
+
+        return res.json({
+        mensagem: "Vaga excluída com sucesso"
+        });
+        
     } catch (erro) {
         res.status(500).json({
             mensagem: 'Não foi possível excluir a vaga'
         })
     }
 })
+
+export default router;
