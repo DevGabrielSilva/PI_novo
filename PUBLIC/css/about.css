@@ -84,8 +84,7 @@
     color: var(--neutral-preto);
 }
 
-.btn-text,
-img {
+.btn-text,img{
     display: flex;
     gap: 4px;
 }
