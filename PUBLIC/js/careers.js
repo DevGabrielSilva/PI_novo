@@ -45,4 +45,182 @@ async function carregarVagas() {
   }
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+    // Elementos dos filtros
+    const campoBusca = document.getElementById("buscar-vaga");
+    const filtroServico = document.getElementById("servico");
+    const filtroRegiao = document.getElementById("regiao");
+    const botaoLimpar = document.getElementById("limpar-filtros");
+
+    // Elementos da lista de vagas
+    const listaVagas = document.querySelector(".lista-vagas");
+    const numeroVagas = document.querySelector(".numero-vagas");
+
+    // Transforma os cards em um array para permitir ordenação
+    const cardsVagas = Array.from(
+        document.querySelectorAll(".card-vaga")
+    );
+
+    /*
+     * Remove acentos, espaços e letras maiúsculas.
+     *
+     * Exemplos:
+     * "Construção e Alvenaria" vira "construcao e alvenaria"
+     * "Santo Amaro" vira "santo amaro"
+     */
+    function normalizarTexto(texto) {
+        return texto
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/-/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    // Converte os valores dos selects para o texto encontrado nos cards
+    const servicos = {
+        construcao: "construcao e alvenaria",
+        hidraulica: "hidraulica e drenagem",
+        pintura: "pintura e acabamento",
+        eletrica: "eletrica"
+    };
+
+    const regioes = {
+        interlagos: "interlagos",
+        "santo-amaro": "santo amaro",
+        saude: "saude",
+        jabaquara: "jabaquara"
+    };
+
+    function organizarVagas() {
+        // Valores selecionados nos filtros
+        const buscaDigitada = normalizarTexto(campoBusca.value);
+
+        const servicoSelecionado =
+            servicos[filtroServico.value] || "";
+
+        const regiaoSelecionada =
+            regioes[filtroRegiao.value] || "";
+
+        // Filtra somente os cards que correspondem aos filtros
+        const vagasEncontradas = cardsVagas.filter((card) => {
+            const titulo = normalizarTexto(
+                card.querySelector("h2")?.textContent || ""
+            );
+
+            const categoria = normalizarTexto(
+                card.querySelector(".categoria")?.textContent || ""
+            );
+
+            const descricao = normalizarTexto(
+                card.querySelector(".descricao")?.textContent || ""
+            );
+
+            const rodape = normalizarTexto(
+                card.querySelector(".rodape-card")?.textContent || ""
+            );
+
+            const informacoes = normalizarTexto(
+                card.querySelector(".informacoes-vaga")?.textContent || ""
+            );
+
+            // Junta o conteúdo pesquisável da vaga
+            const conteudoCompleto = `
+                ${titulo}
+                ${categoria}
+                ${descricao}
+                ${rodape}
+                ${informacoes}
+            `;
+
+            // Verifica a busca digitada
+            const correspondeBusca =
+                buscaDigitada === "" ||
+                conteudoCompleto.includes(buscaDigitada);
+
+            // Verifica o serviço
+            const correspondeServico =
+                servicoSelecionado === "" ||
+                categoria === servicoSelecionado;
+
+            // Verifica a cidade ou bairro
+            const correspondeRegiao =
+                regiaoSelecionada === "" ||
+                informacoes.includes(regiaoSelecionada);
+
+            return (
+                correspondeBusca &&
+                correspondeServico &&
+                correspondeRegiao
+            );
+        });
+
+        /*
+         * Ordena pela data.
+         * A vaga mais recente aparece primeiro.
+         */
+        vagasEncontradas.sort((cardA, cardB) => {
+            const dataA = cardA
+                .querySelector("time")
+                ?.getAttribute("datetime");
+
+            const dataB = cardB
+                .querySelector("time")
+                ?.getAttribute("datetime");
+
+            const tempoA = dataA ? new Date(dataA).getTime() : 0;
+            const tempoB = dataB ? new Date(dataB).getTime() : 0;
+
+            return tempoB - tempoA;
+        });
+
+        // Limpa a lista para reorganizar os resultados
+        listaVagas.innerHTML = "";
+
+        // Coloca somente as vagas filtradas de volta na lista
+        vagasEncontradas.forEach((card) => {
+            listaVagas.appendChild(card);
+        });
+
+        // Atualiza o contador
+        numeroVagas.textContent = vagasEncontradas.length;
+
+        // Mostra uma mensagem se nenhuma vaga for encontrada
+        if (vagasEncontradas.length === 0) {
+            const mensagem = document.createElement("p");
+
+            mensagem.classList.add("mensagem-sem-vagas");
+            mensagem.textContent =
+                "Nenhuma vaga foi encontrada com esses filtros.";
+
+            listaVagas.appendChild(mensagem);
+        }
+    }
+
+    // Filtra enquanto o usuário digita
+    campoBusca.addEventListener("input", organizarVagas);
+
+    // Filtra quando um serviço é selecionado
+    filtroServico.addEventListener("change", organizarVagas);
+
+    // Filtra quando uma região é selecionada
+    filtroRegiao.addEventListener("change", organizarVagas);
+
+    // Limpa todos os filtros
+    botaoLimpar.addEventListener("click", () => {
+        campoBusca.value = "";
+        filtroServico.value = "";
+        filtroRegiao.value = "";
+
+        organizarVagas();
+
+        campoBusca.focus();
+    });
+
+    // Organiza as vagas quando a página é carregada
+    organizarVagas();
+});
+
+
 carregarVagas();
