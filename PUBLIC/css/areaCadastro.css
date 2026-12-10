@@ -59,6 +59,7 @@ form {
 
 /* Título criado acima de cada formulário */
 #formPrestador::before,
+#formUsuario::before,
 #formPrestadorServico::before,
 #formServico::before,
 #formVaga::before {
@@ -75,6 +76,10 @@ form {
 
 #formPrestador::before {
     content: "Cadastrar prestador";
+}
+
+#formUsuario::before {
+    content: "Cadastrar usuário";
 }
 
 #formPrestadorServico::before {

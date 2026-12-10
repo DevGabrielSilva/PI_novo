@@ -24,13 +24,14 @@
 
             </nav>
 
-            <a href="login.html" class="btnEntrar">Entrar</a>
+            <a href="#formUsuario" class="btn-orcamento">Cadastrar usuário</a>
                 
             </header>
 
 
         <main id="pricipal">
             <div class="container">
+
                 <section>
                     <form action="" type="submit" id="formPrestador">
                         <label for="selUsuario">Usuário (conta do profissional)</label>
@@ -46,6 +47,24 @@
                         <input type="text" class="btnForm" id="btnCidade" placeholder="Cidade">
                         <button type="submit" class="btnCadastrar" id="btnPrestador">Cadastrar</button>
 
+                    </form>
+                </section>
+
+                <section>
+                    <form id="formUsuario">
+                        <label for="nomeUsuario">Nome:</label>
+                        <input type="text" class="btnForm" id="nomeUsuario" placeholder="Nome completo" required>
+
+                        <label for="emailUsuario">E-mail:</label>
+                        <input type="email" class="btnForm" id="emailUsuario" placeholder="usuario@email.com" required>
+
+                        <label for="senhaUsuario">Senha:</label>
+                        <input type="password" class="btnForm" id="senhaUsuario" placeholder="Senha forte" required>
+
+                        <label for="telefoneUsuario">Telefone:</label>
+                        <input type="text" class="btnForm" id="telefoneUsuario" placeholder="Telefone (opcional)">
+
+                        <button type="submit" class="btnCadastrar" id="btnUsuario">Cadastrar</button>
                     </form>
                 </section>
 

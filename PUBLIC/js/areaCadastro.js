@@ -90,4 +90,14 @@ document.getElementById("formVaga").addEventListener("submit", (e) => {
   }, "Vaga cadastrada. Ela já aparece no Dashboard e na página Vagas.");
 });
 
+document.getElementById("formUsuario").addEventListener("submit", (e) => {
+  e.preventDefault();
+  enviar(e.target, "/api/cadastrar", {
+    nome: document.getElementById("nomeUsuario").value,
+    email: document.getElementById("emailUsuario").value,
+    senha: document.getElementById("senhaUsuario").value,
+    telefone: document.getElementById("telefoneUsuario").value,
+  }, "Usuário cadastrado. Ele já aparece no Dashboard.");
+});
+
 carregarListas();
