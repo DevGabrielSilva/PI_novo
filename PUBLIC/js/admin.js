@@ -4,7 +4,7 @@ function aviso(texto) {
   mensagem.textContent = texto || "";
 }
 
-function escapar(texto) {
+function escapar(texto) { 
   const div = document.createElement("div");
   div.textContent = texto == null ? "" : texto;
   return div.innerHTML;

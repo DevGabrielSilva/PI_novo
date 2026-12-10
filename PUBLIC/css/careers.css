@@ -53,16 +53,6 @@
     max-width: 37%;
 }
 
-/*Botões do cabeçalho da página de vagas*/
-.botoes-cabecalho{
-   position: absolute;
-    right: 20px;
-    bottom: 20px;
-    display: flex;
-    gap: 10px;
-    border: 1px solid var(--neutral-cinza-frio);
-    border-radius: 10px;
-}
 
 .botao-vagas-disponiveis{
     background-color: var(--primary-laranja);
