@@ -70,3 +70,16 @@
     margin-bottom: 10px;
     min-height: 20px;
 }
+
+/* Centralização exclusiva do menu no painel administrativo */
+@media (min-width: 701px) {
+    .header{
+        position: relative;
+    }
+
+    .header .menu{
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}

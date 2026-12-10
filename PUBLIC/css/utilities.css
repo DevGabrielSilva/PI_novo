@@ -1,4 +1,3 @@
-
 /* HEADER */
 .header{
     height: 70px;
@@ -9,11 +8,9 @@
     border-bottom: 3px solid var(--neutral-cinza-frio);
 }
 
-
 .logo img{
     height: 45px;
 }
-
 
 .menu{
     display: flex;
@@ -42,16 +39,16 @@
 }
 
 .btn-orcamento{
-background-color: var(--primary-laranja);
-border-radius: 8px;
-width: 179px;
-height: 38px;
-display: flex;
-justify-content: center; 
-align-items: center;  
-gap: 8px;             
-text-decoration: none;
-color: var(--neutral-preto);
+    background-color: var(--primary-laranja);
+    border-radius: 8px;
+    width: 179px;
+    height: 38px;
+    display: flex;
+    justify-content: center; 
+    align-items: center;  
+    gap: 8px;             
+    text-decoration: none;
+    color: var(--neutral-preto);
 }
 
 /* FOOTER */
@@ -142,9 +139,11 @@ color: var(--neutral-preto);
     /* header em duas linhas: logo + botão em cima, menu embaixo */
     .header {
         height: auto;
+        display: flex;
         flex-wrap: wrap;
         padding: 12px 20px;
         gap: 10px;
+        justify-content: space-between;
     }
 
     .menu {
@@ -190,7 +189,8 @@ color: var(--neutral-preto);
     .logo img {
         height: 38px;
     }
-}
+}
+
 .btn-orcamento img{width:16px;height:16px}
 .etiqueta img,.btn-text img,.topo-titulo img{width:16px;height:16px}
 
