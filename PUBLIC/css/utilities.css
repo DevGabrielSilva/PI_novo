@@ -106,6 +106,16 @@
     gap: 15px;
 }
 
+.footer-contato p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-contato p img {
+    flex: 0 0 16px;
+}
+
 .footer-bottom{
     border-top: 1px solid #333;
     padding-top: 25px;

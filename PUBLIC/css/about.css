@@ -79,8 +79,8 @@ color: var(--neutral-preto);
     color: var(--neutral-preto);
 }
 
-.btn-text,img{
-    display: flex;
+.btn-text img{
+    display: block;
     gap: 4px;
 }
 
