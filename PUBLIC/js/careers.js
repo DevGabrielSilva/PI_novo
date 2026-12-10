@@ -35,7 +35,7 @@ async function carregarVagas() {
             <p class="descricao">${escapar(v.descricao)}</p>
             <footer class="rodape-card">
                 <span></span>
-                <a type="button" href="#">Enviar proposta</a>
+                <a type="button" href="https://api.whatsapp.com/send/?phone=5511900000000&text=Ol%C3%A1%21+Vim+pelo+site+e+gostaria+de+falar+com+a+equipe+JP+Obras.&type=phone_number&app_absent=0">Enviar proposta</a>
             </footer>
         </article>`);
     });
