@@ -244,33 +244,156 @@
 }
 
 @media (max-width: 992px) {
+
+    .principal {
+        padding: 56px 0;
+    }
+
     .secao {
         flex-direction: column;
+        gap: 32px;
     }
 
     .conteudo,
     .form {
         width: 100%;
+        flex: none;
+        box-sizing: border-box;
+    }
+
+    .conteudo h1 {
+        font-size: 2.4rem;
     }
 }
 
+
+/* Celular */
 @media (max-width: 768px) {
-    .conteudo h1 {
-        font-size: 2.2rem;
+
+    .principal {
+        padding: 40px 0;
     }
 
+    .secao {
+        padding: 0 16px;
+        gap: 28px;
+    }
+
+    /* etiqueta pode quebrar linha sem vazar */
+    .etiqueta {
+        max-width: 100%;
+        box-sizing: border-box;
+        font-size: 0.8rem;
+        padding: 8px 14px;
+        margin-bottom: 16px;
+    }
+
+    .etiqueta img {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+    }
+
+    .conteudo h1 {
+        font-size: clamp(1.7rem, 7vw, 2.2rem);
+    }
+
+    .conteudo > p {
+        margin-bottom: 24px;
+    }
+
+    /* "O que acontece após enviar?" */
+    .explicacao {
+        padding: 20px;
+        gap: 14px;
+    }
+
+    .numbers {
+        flex-shrink: 0;
+    }
+
+    .explicacao p {
+        overflow-wrap: anywhere;
+    }
+
+    /* caixa preta do WhatsApp */
     .chamada {
+        padding: 20px;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+    }
+
+    .chamada-btn,
+    .botao-amarelo {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .botao-amarelo {
+        justify-content: center;
+    }
+
+    .botao-amarelo img {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* formulário */
+    .form {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .solicitacao {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form input,
+    .form select,
+    .form textarea {
+        padding: 12px 14px;
+        font-size: 16px; /* evita zoom automático no iPhone */
+        box-sizing: border-box;
     }
 
     .btns-finais {
-        flex-direction: column;
-        gap: 16px;
+        flex-direction: column-reverse;
         align-items: stretch;
+        gap: 16px;
+        text-align: center;
     }
 
     .btn-enviar {
         width: 100%;
+        padding: 14px;
+    }
+}
+
+
+/* Celular pequeno */
+@media (max-width: 400px) {
+    
+
+    .secao {
+        padding: 0 12px;
+    }
+
+    .chamada-btn a img{
+        display: none;
+    }
+
+    .explicacao,
+    .chamada,
+    .form {
+        padding: 16px;
+    }
+
+    .conteudo h1 {
+        font-size: 1.6rem;
+    }
+
+    .conteudo h1, p{
+        margin: 10px;
     }
 }

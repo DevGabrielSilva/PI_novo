@@ -1,23 +1,30 @@
 /* HEADER */
+/* ===== HEADER (desktop) ===== */
+
 .menu-toggle {
     display: none;
 }
 
+.menu-hamburguer {
+    display: none;
+}
+
 .header {
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     height: 70px;
     padding: 0 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     border-bottom: 3px solid var(--neutral-cinza-frio);
+    background-color: var(--branco);
 }
-
 
 .logo img {
     height: 45px;
 }
-
 
 .menu {
     display: flex;
@@ -28,9 +35,6 @@
 
 .menu a {
     color: var(--neutral-preto);
-}
-
-.menu a {
     text-decoration: none;
     font-weight: 500;
     transition: 0.3s;
@@ -58,8 +62,94 @@
     color: var(--neutral-preto);
 }
 
-.menu-hamburguer {
-    display: none;
+.btn-orcamento img {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* ===== HEADER (celular) ===== */
+
+@media (max-width: 560px) {
+
+    .header {
+        padding: 0 20px;
+    }
+
+    .menu-hamburguer {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--neutral-cinza-frio);
+        border-radius: 8px;
+        cursor: pointer;
+        z-index: 101;
+    }
+
+    .menu-hamburguer span {
+        width: 22px;
+        height: 2px;
+        background-color: var(--neutral-preto);
+        border-radius: 2px;
+        transition: 0.3s ease;
+    }
+
+    /* menu fechado */
+    .header .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        box-sizing: border-box;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 20px;
+        background-color: var(--branco);
+        border-top: 1px solid var(--neutral-cinza-frio);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+        z-index: 100;
+    }
+
+    /* menu aberto */
+    .menu-toggle:checked ~ .menu {
+        display: flex;
+    }
+
+    .header .menu a {
+        padding: 14px 8px;
+        border-bottom: 1px solid var(--neutral-cinza-frio);
+    }
+
+    .header .menu a:last-child {
+        border-bottom: none;
+    }
+
+    .header .menu a.ativo-inicio {
+        border-bottom: 1px solid var(--neutral-cinza-frio);
+    }
+
+    /* hambúrguer vira X */
+    .menu-toggle:checked + .menu-hamburguer span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle:checked + .menu-hamburguer span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle:checked + .menu-hamburguer span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* esconde o botão de orçamento no celular */
+    .header .btn-orcamento {
+        display: none;
+    }
 }
 
 /* FOOTER */

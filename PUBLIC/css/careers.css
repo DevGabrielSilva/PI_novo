@@ -8,6 +8,9 @@
     background-color: var(--netral-branco-acinzentado);
 }
 
+a{
+    text-decoration: none;
+}
 
 /*Titulo da página de vagas*/
 .titulo-vagas{
@@ -18,18 +21,30 @@
     max-width: 100%;
 }
 /*Topo do título da página de vagas*/
-.topo-titulo{
-    background-color: var(--primary-amarelo);
-    border-radius: 10px;
-    border: 1px solid var(--primary-amarelo);
-    color: var(--neutral-preto);
-    display: flex;
-    font-size: 14px;
+.topo-titulo {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
     gap: 10px;
-    margin-bottom: 10px;
-    margin-top: 20px;
-    margin-left: 20px;
-    width:16%;
+    width: fit-content;
+    max-width: calc(100% - 40px);
+    margin: 20px 0 10px 20px;
+    padding: 4px 12px;
+    background-color: var(--primary-amarelo);
+    border: 1px solid var(--primary-amarelo);
+    border-radius: 10px;
+    color: var(--neutral-preto);
+    font-size: 14px;
+}
+
+.topo-titulo img {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.topo-titulo p {
+    margin: 0;
 }
 
 /*Ligação do "linha-titulo" com o "botoes-cabecalho"*/
@@ -341,17 +356,93 @@
     transform: translateY(0);
 }
 
-/* Adaptação para celular
+/* ===== RESPONSIVO: PÁGINA DE VAGAS ===== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+
+    .topo-titulo {
+        width: fit-content;
+        padding: 4px 12px;
+    }
+
+    .linha-titulo p {
+        max-width: 70%;
+    }
+
+    /* filtros: busca ocupa a linha toda, o resto divide embaixo */
+    .filtros-vagas {
+        grid-template-columns: 1fr 1fr 120px;
+        padding: 16px 20px;
+    }
+
+    .campo-busca {
+        grid-column: 1 / -1;
+    }
+
+    .secao-vagas {
+        padding: 16px 20px;
+    }
+}
+
+
+/* Celular */
 @media (max-width: 768px) {
-    .lista-vagas {
+
+    /* título */
+    .titulo-vagas {
+        padding: 0 4px;
+        margin-bottom: 20px;
+    }
+
+    .topo-titulo {
+        margin-left: 16px;
+        font-size: 13px;
+    }
+
+    .linha-titulo {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .linha-titulo h1 {
+        font-size: clamp(24px, 7vw, 30px);
+        line-height: 1.2;
+    }
+
+    .linha-titulo p {
+        max-width: 100%;
+    }
+
+    /* filtros em uma coluna */
+    .filtros-vagas {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .campo-busca {
+        grid-column: auto;
+    }
+
+    .botao-limpar {
+        height: 42px;
+    }
+
+    /* lista de vagas */
+    .secao-vagas {
+        padding: 16px;
     }
 
     .cabecalho-vagas {
-        align-items: flex-start;
         flex-direction: column;
-        gap: 5px;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .lista-vagas {
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
 
     .card-vaga {
@@ -364,20 +455,30 @@
     }
 
     .topo-card {
-        align-items: flex-start;
         flex-direction: column;
+        align-items: flex-start;
         gap: 8px;
     }
 }
 
+
+/* Celular pequeno */
 @media (max-width: 480px) {
+
     .rodape-card {
-        align-items: stretch;
         flex-direction: column;
+        align-items: stretch;
         gap: 14px;
     }
 
-    .rodape-card button {
+    .rodape-card a {
+        display: block;
         width: 100%;
+        box-sizing: border-box;
+        text-align: center;
     }
-} */
+
+    .informacoes-vaga .separador {
+        display: none;
+    }
+}
