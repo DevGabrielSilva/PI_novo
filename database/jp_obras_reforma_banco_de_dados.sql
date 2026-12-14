@@ -43,3 +43,8 @@ CREATE TABLE vaga (
     data_publicacao DATE NOT NULL DEFAULT (CURRENT_DATE),
     FOREIGN KEY (id_servico) REFERENCES servico(id_servico)
 );
+
+-- Cadastrar automaticamente o administrador
+INSERT INTO usuario (nome, email, senha, telefone)
+VALUES ('Admin', 'adm@gmail.com', '1234', '11999999999')
+ON DUPLICATE KEY UPDATE id_usuario = id_usuario;
