@@ -29,12 +29,16 @@
         return;
     }
 
+    const ehMobile = window.matchMedia("(max-width: 560px)").matches;
+    const intervalo = ehMobile ? 45 : 90;
+    const duracaoBase = ehMobile ? 450 : 600;
+
     // Aplica atraso em cascata para cards dentro da mesma grade
     const grupos = ".lista, .obras, .missao-visao, .conatainer-card-valores-1, .grade-obras, .container";
     document.querySelectorAll(grupos).forEach(function (grupo) {
         const itens = grupo.querySelectorAll(".caixa, .obra, .card-missao-visao, .card-valores, .card-obra, section");
         itens.forEach(function (item, indice) {
-            item.style.transitionDelay = (indice * 90) + "ms";
+            item.style.transitionDelay = (indice * intervalo) + "ms";
         });
     });
 
@@ -58,11 +62,11 @@
             setTimeout(function () {
                 alvo.style.transitionDelay = "0ms";
                 alvo.classList.add("animado");
-            }, 600 + atraso);
+            }, duracaoBase + atraso);
         });
     }, {
-        threshold: 0.12,
-        rootMargin: "0px 0px -30px 0px"
+        threshold: ehMobile ? 0.08 : 0.12,
+        rootMargin: ehMobile ? "0px 0px -15px 0px" : "0px 0px -30px 0px"
     });
 
     elementos.forEach(function (elemento) {

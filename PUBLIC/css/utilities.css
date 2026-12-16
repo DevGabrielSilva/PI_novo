@@ -2,6 +2,13 @@ html {
     scroll-behavior: smooth;
 }
 
+a,
+button,
+label.menu-hamburguer {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
 /* HEADER */
 /* ===== HEADER (desktop) ===== */
 
@@ -102,6 +109,12 @@ html {
         border-radius: 8px;
         cursor: pointer;
         z-index: 101;
+        transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .menu-hamburguer:active {
+        transform: scale(0.94);
+        background-color: var(--netral-branco-acinzentado);
     }
 
     .menu-hamburguer span {
@@ -114,7 +127,7 @@ html {
 
     /* menu fechado */
     .header .menu {
-        display: none;
+        display: flex;
         position: absolute;
         top: 100%;
         left: 0;
@@ -127,16 +140,30 @@ html {
         border-top: 1px solid var(--neutral-cinza-frio);
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
         z-index: 100;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.25s ease;
     }
 
     /* menu aberto */
     .menu-toggle:checked ~ .menu {
-        display: flex;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
     }
 
     .header .menu a {
         padding: 14px 8px;
         border-bottom: 1px solid var(--neutral-cinza-frio);
+        transition: background-color 0.15s ease, transform 0.15s ease, color 0.2s ease;
+    }
+
+    .header .menu a:active {
+        background-color: var(--netral-branco-acinzentado);
+        transform: scale(0.99);
     }
 
     .header .menu a:last-child {
@@ -361,6 +388,23 @@ div[vw] {
     transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@media (max-width: 560px) {
+    .js-animar .animar-item:not(.visivel) {
+        transform: translateY(14px);
+    }
+
+    .js-animar .animar-item.visivel:not(.animado) {
+        transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+@media (hover: none) {
+    .btn-orcamento:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -372,7 +416,10 @@ div[vw] {
     }
 
     .menu a,
-    .btn-orcamento {
+    .btn-orcamento,
+    .menu-hamburguer,
+    .menu-hamburguer span,
+    .header .menu {
         transition: none;
     }
 }
