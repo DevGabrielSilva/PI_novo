@@ -352,28 +352,34 @@ label.menu-hamburguer {
     width: 16px;
 }
 
-div[vw] {
+html body div[vw],
+html body div[vw].enabled {
     z-index: 9999 !important;
 }
 
 @media (max-width: 768px) {
-    div[vw] {
-        transform: translateY(-50%) scale(0.75) !important;
+    html body div[vw].enabled [vw-access-button] {
+        transform: scale(0.6) !important;
         transform-origin: right center !important;
     }
 
-    div[vw] [vw-plugin-wrapper] {
-        max-width: calc(95vw / 0.75) !important;
+    html body div[vw].enabled [vw-plugin-wrapper] {
+        transform: scale(0.78) !important;
+        transform-origin: right center !important;
+        max-width: 92vw !important;
     }
 }
 
 @media (max-width: 480px) {
-    div[vw] {
-        transform: translateY(-50%) scale(0.68) !important;
+    html body div[vw].enabled [vw-access-button] {
+        transform: scale(0.5) !important;
+        transform-origin: right center !important;
     }
 
-    div[vw] [vw-plugin-wrapper] {
-        max-width: calc(95vw / 0.68) !important;
+    html body div[vw].enabled [vw-plugin-wrapper] {
+        transform: scale(0.7) !important;
+        transform-origin: right center !important;
+        max-width: 94vw !important;
     }
 }
 
