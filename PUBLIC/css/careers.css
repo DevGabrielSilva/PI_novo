@@ -509,6 +509,23 @@ a{
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+@media (hover: none) {
+    .card-vaga:hover,
+    .rodape-card a:hover {
+        transform: none;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-vaga:active {
+        transform: scale(0.98);
+        border-color: rgba(255, 90, 0, 0.45);
+    }
+
+    .botao-limpar:active {
+        transform: scale(0.97);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .titulo-vagas .topo-titulo,
     .titulo-vagas h1,

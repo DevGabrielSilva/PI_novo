@@ -458,6 +458,16 @@
     transform: translateX(-2px);
 }
 
+@media (hover: none) {
+    .explicacao:hover,
+    .botao-amarelo:hover,
+    .btn-enviar:hover,
+    .btns-finais a:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .conteudo .etiqueta,
     .conteudo h1,

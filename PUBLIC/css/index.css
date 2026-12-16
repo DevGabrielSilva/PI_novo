@@ -421,6 +421,30 @@ main p{
     animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
 }
 
+@media (hover: none){
+    .foto-principal:hover,
+    .caixa:hover,
+    .obra:hover,
+    .botao:hover,
+    .link-laranja:hover{
+        transform: none;
+        box-shadow: none;
+    }
+
+    .foto-principal:hover img,
+    .caixa:hover img,
+    .caixa:hover .numero,
+    .obra:hover img{
+        transform: none;
+    }
+
+    .caixa:active,
+    .obra:active{
+        transform: scale(0.98);
+        border-color: rgba(255, 90, 0, 0.45);
+    }
+}
+
 @media (prefers-reduced-motion: reduce){
     .principal-grade .etiqueta,
     .principal-grade h1,
