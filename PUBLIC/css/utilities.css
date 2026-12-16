@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth;
+}
+
 /* HEADER */
 /* ===== HEADER (desktop) ===== */
 
@@ -60,6 +64,16 @@
     gap: 8px;
     text-decoration: none;
     color: var(--neutral-preto);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-orcamento:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(255, 90, 0, 0.25);
+}
+
+.btn-orcamento:active {
+    transform: translateY(0) scale(0.98);
 }
 
 .btn-orcamento img {
@@ -313,4 +327,52 @@
 
 div[vw] {
     z-index: 9999 !important;
+}
+
+/* ===== ANIMAÇÕES COMPARTILHADAS ===== */
+@keyframes surgirDeBaixo {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes surgirFoto {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.js-animar .animar-item:not(.visivel) {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.js-animar .animar-item.visivel:not(.animado) {
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js-animar .animar-item:not(.visivel) {
+        opacity: 1;
+        transform: none;
+    }
+
+    .menu a,
+    .btn-orcamento {
+        transition: none;
+    }
 }
