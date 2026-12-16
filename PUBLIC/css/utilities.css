@@ -356,6 +356,27 @@ div[vw] {
     z-index: 9999 !important;
 }
 
+@media (max-width: 768px) {
+    div[vw] {
+        transform: translateY(-50%) scale(0.75) !important;
+        transform-origin: right center !important;
+    }
+
+    div[vw] [vw-plugin-wrapper] {
+        max-width: calc(95vw / 0.75) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    div[vw] {
+        transform: translateY(-50%) scale(0.68) !important;
+    }
+
+    div[vw] [vw-plugin-wrapper] {
+        max-width: calc(95vw / 0.68) !important;
+    }
+}
+
 /* ===== ANIMAÇÕES COMPARTILHADAS ===== */
 @keyframes surgirDeBaixo {
     from {
