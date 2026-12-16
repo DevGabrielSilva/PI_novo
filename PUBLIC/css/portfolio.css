@@ -389,3 +389,60 @@
         margin-top: 32px;
     }
 }
+
+/* animações */
+.titulo-obras .topo-titulo {
+    animation: surgirDeBaixo 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.titulo-obras h1 {
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.titulo-obras p {
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.filtros-obras button {
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filtros-obras button:hover {
+    transform: translateY(-2px);
+}
+
+.filtros-obras button:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.card-obra {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-obra:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(11, 11, 11, 0.1);
+    border-color: rgba(255, 90, 0, 0.45);
+}
+
+.card-obra img {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-obra:hover img {
+    transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .titulo-obras .topo-titulo,
+    .titulo-obras h1,
+    .titulo-obras p {
+        animation: none;
+    }
+
+    .filtros-obras button,
+    .card-obra,
+    .card-obra img {
+        transition: none;
+    }
+}

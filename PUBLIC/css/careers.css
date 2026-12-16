@@ -255,6 +255,14 @@ a{
     border: 1px solid var(--neutral-cinza-frio);
     border-radius: 12px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    animation: surgirDeBaixo 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.card-vaga:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(11, 11, 11, 0.09);
+    border-color: rgba(255, 90, 0, 0.45);
 }
 
 /* Primeira linha do cartão */
@@ -480,5 +488,40 @@ a{
 
     .informacoes-vaga .separador {
         display: none;
+    }
+}
+
+/* animações */
+.titulo-vagas .topo-titulo {
+    animation: surgirDeBaixo 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.titulo-vagas h1 {
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.titulo-vagas .linha-titulo p {
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.input-com-icone input,
+.campo-filtro select {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .titulo-vagas .topo-titulo,
+    .titulo-vagas h1,
+    .titulo-vagas .linha-titulo p,
+    .card-vaga {
+        animation: none;
+    }
+
+    .card-vaga,
+    .input-com-icone input,
+    .campo-filtro select,
+    .botao-limpar,
+    .rodape-card a {
+        transition: none;
     }
 }

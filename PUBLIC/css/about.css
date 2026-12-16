@@ -116,6 +116,17 @@ h1 {
     padding: 10px 24px;
     text-decoration: none;
     color: var(--neutral-preto);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.orcamento:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 90, 0, 0.28);
+}
+
+.orcamento:active,
+.portfolio:active {
+    transform: translateY(0) scale(0.98);
 }
 
 .portfolio {
@@ -124,12 +135,27 @@ h1 {
     padding: 10px 24px;
     color: var(--neutral-preto);
     text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.portfolio:hover {
+    transform: translateY(-2px);
+    background-color: var(--neutral-preto);
+    color: var(--branco);
 }
 
 
 .container-image {
     border: 1px solid var(--neutral-cinza-frio);
     border-radius: 16px 16px 16px 16px;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    animation: surgirFoto 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.container-image:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(11, 11, 11, 0.1);
 }
 
 .text-image {
@@ -195,7 +221,15 @@ h1 {
     align-items: flex-start;
     flex-direction: column;
     background-color: var(--neutral-cinza-frio);
+    border: 1px solid transparent;
     gap: 4px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.card-missao-visao:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(11, 11, 11, 0.08);
+    border-color: rgba(255, 90, 0, 0.45);
 }
 
 .card-missao-visao span {
@@ -257,6 +291,13 @@ h1 {
     border: 1px solid var(--neutral-cinza-frio);
     flex-direction: column;
     border-radius: 12px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.card-valores:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(11, 11, 11, 0.08);
+    border-color: rgba(255, 90, 0, 0.45);
 }
 
 
@@ -278,6 +319,11 @@ h1 {
     max-width: 493px;
     width: 100%;
     border-radius: 16px 16px 0 0;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.container-image:hover img {
+    transform: scale(1.03);
 }
 
 
@@ -592,5 +638,41 @@ h1 {
 
     .valores {
         margin: 32px 16px;
+    }
+}
+
+/* animações de entrada */
+.container-main .btn-text {
+    animation: surgirDeBaixo 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.container-main h1 {
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.container-main .trajetoria-text {
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.container-main .container-btn {
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .container-main .btn-text,
+    .container-main h1,
+    .container-main .trajetoria-text,
+    .container-main .container-btn,
+    .container-image {
+        animation: none;
+    }
+
+    .orcamento,
+    .portfolio,
+    .container-image,
+    .container-image img,
+    .card-missao-visao,
+    .card-valores {
+        transition: none;
     }
 }

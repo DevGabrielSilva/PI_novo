@@ -74,6 +74,13 @@ main p{
     border: 1px solid var(--neutral-cinza-frio);
     border-radius: 12px;
     overflow: hidden;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    animation: surgirFoto 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.foto-principal:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(11, 11, 11, 0.1);
 }
 
 .foto-principal img{
@@ -81,6 +88,11 @@ main p{
     height: 280px;
     object-fit: cover;
     display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.foto-principal:hover img{
+    transform: scale(1.03);
 }
 
 .foto-legenda{
@@ -102,6 +114,13 @@ main p{
     border: 1px solid var(--neutral-cinza-frio);
     border-radius: 10px;
     padding: 18px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.caixa:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(11, 11, 11, 0.08);
+    border-color: rgba(255, 90, 0, 0.45);
 }
 
 .caixa img{
@@ -109,6 +128,11 @@ main p{
     height: 28px;
     object-fit: contain;
     margin-bottom: 12px;
+    transition: transform 0.28s ease;
+}
+
+.caixa:hover img{
+    transform: scale(1.1);
 }
 
 
@@ -122,6 +146,7 @@ main p{
     font-weight: 700;
     text-decoration: none;
     margin-top: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
 .botao-laranja{
@@ -140,14 +165,40 @@ main p{
 }
 
 .botao:hover{
-    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.botao:active{
+    transform: translateY(0) scale(0.98);
+}
+
+.botao-laranja:hover{
+    background-color: var(--secundary-vermelho);
+    box-shadow: 0 6px 16px rgba(255, 90, 0, 0.28);
+}
+
+.botao-borda:hover{
+    background-color: var(--neutral-preto);
+    color: var(--branco);
+}
+
+.botao-branco:hover{
+    background-color: var(--branco);
+    color: var(--neutral-preto);
 }
 
 .link-laranja{
+    display: inline-block;
     color: var(--secundary-vermelho);
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.link-laranja:hover{
+    color: var(--primary-laranja);
+    transform: translateX(3px);
 }
 
 .caixa .link-laranja{
@@ -219,6 +270,13 @@ main p{
     font-size: 13px;
     font-weight: 700;
     margin-bottom: 12px;
+    transition: transform 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+
+.caixa:hover .numero{
+    transform: scale(1.1);
+    background-color: var(--primary-laranja);
+    color: var(--branco);
 }
 
 
@@ -234,6 +292,13 @@ main p{
     border: 1px solid var(--neutral-cinza-frio);
     border-radius: 10px;
     overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.obra:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 14px 28px rgba(11, 11, 11, 0.1);
+    border-color: rgba(255, 90, 0, 0.35);
 }
 
 .obra img{
@@ -241,6 +306,11 @@ main p{
     height: 220px;
     object-fit: cover;
     display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.obra:hover img{
+    transform: scale(1.05);
 }
 
 .obra-texto{
@@ -327,5 +397,49 @@ main p{
     .chamada-botoes{
         flex-direction: column;
         width: 100%;
+    }
+}
+
+/* animações de entrada */
+.principal-grade .etiqueta{
+    animation: surgirDeBaixo 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.principal-grade h1{
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.principal-grade .texto-principal{
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.escolhas .caixa:nth-child(1){
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.escolhas .caixa:nth-child(2){
+    animation: surgirDeBaixo 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .principal-grade .etiqueta,
+    .principal-grade h1,
+    .principal-grade .texto-principal,
+    .escolhas .caixa:nth-child(1),
+    .escolhas .caixa:nth-child(2),
+    .foto-principal{
+        animation: none;
+    }
+
+    .caixa,
+    .caixa img,
+    .numero,
+    .obra,
+    .obra img,
+    .foto-principal,
+    .foto-principal img,
+    .botao,
+    .link-laranja{
+        transition: none;
     }
 }
